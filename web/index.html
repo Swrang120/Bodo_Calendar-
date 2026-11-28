@@ -1722,6 +1722,12 @@
       .day-cell .bodo-num { font-size:15px !important; }
     }
 
+  
+    /* Cultural News is available from the sidebar only, not as a duplicate page section. */
+    #news-section, #news-container { display:none !important; }
+    #sidebar-content-body #news-section { display:flex !important; }
+    #sidebar-content-body #news-container { display:block !important; }
+
   </style>
 </head>
 <body>
