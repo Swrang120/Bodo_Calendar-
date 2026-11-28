@@ -1542,6 +1542,16 @@
     </div>
 
     <div class="sidebar-scrollable">
+      <div class="sidebar-section-label">QUICK ACCESS</div>
+      <div class="sidebar-menu-card">
+        <div class="sidebar-menu-item" onclick="goToSection('daily-bulletin')"><div class="menu-item-left"><span class="menu-icon">📢</span><span class="menu-text">Today's Bulletin</span></div><span class="menu-arrow">›</span></div>
+        <div class="sidebar-menu-item" onclick="goToSection('hero-date-card')"><div class="menu-item-left"><span class="menu-icon">📅</span><span class="menu-text">Today's Bodo Date</span></div><span class="menu-arrow">›</span></div>
+        <div class="sidebar-menu-item" onclick="goToSection('smart-detection-card')"><div class="menu-item-left"><span class="menu-icon">🏫</span><span class="menu-text">Holiday & Puja Details</span></div><span class="menu-arrow">›</span></div>
+        <div class="sidebar-menu-item" onclick="goToSection('date-notes-card')"><div class="menu-item-left"><span class="menu-icon">📝</span><span class="menu-text">Date Notes & Reminders</span></div><span class="menu-arrow">›</span></div>
+        <div class="sidebar-menu-item" onclick="goToSection('calendar-main')"><div class="menu-item-left"><span class="menu-icon">🗓️</span><span class="menu-text">Monthly Calendar</span></div><span class="menu-arrow">›</span></div>
+        <div class="sidebar-menu-item" onclick="goToSection('news-section')"><div class="menu-item-left"><span class="menu-icon">📡</span><span class="menu-text">Cultural News</span></div><span class="menu-arrow">›</span></div>
+      </div>
+
       <!-- LIVE ANALYTICS COUNTER (Requested: Downloads, Active users, Total Views) -->
       <div class="sidebar-stats-card">
         <div class="stats-header-row">
@@ -1698,7 +1708,7 @@
     </div>
 
     <!-- Hero Card with Bagurumba Photo -->
-    <div class="hero-card">
+    <div class="hero-card" id="hero-date-card">
       <img src="img_bagurumba.jpg" alt="Bagurumba Bodo Dancers" class="hero-bg">
       <div class="hero-overlay">
         <div class="hero-top-row">
@@ -1734,7 +1744,7 @@
     </div>
 
     <!-- 3-Day Forecast Cards -->
-    <div class="forecast-row">
+    <div class="forecast-row" id="forecast-main">
       <div class="forecast-card today" id="card-today" onclick="selectForecastDay(0)">
         <div class="forecast-day-label">AJJ (TODAY)</div>
         <div class="forecast-bodo-date" id="fc-today-bodo">3 Aasin</div>
@@ -1812,7 +1822,7 @@
     </div>
 
     <!-- Calendar Grid Section -->
-    <div class="calendar-section">
+    <div class="calendar-section" id="calendar-main">
       <div class="calendar-nav">
         <button class="nav-btn" onclick="changeMonth(-1)">◀</button>
         <div class="month-title-wrap">
@@ -1838,7 +1848,7 @@
     </div>
 
     <!-- Live Cultural Research Ticker -->
-    <div class="section-title">
+    <div class="section-title" id="news-section">
       <span>📡 LIVE CULTURAL RESEARCH & NEWS</span>
       <span style="font-size: 10px; color: var(--text-muted); cursor: pointer;" onclick="fetchSupabaseAnnouncements()">🔄 Refresh</span>
     </div>
@@ -2322,6 +2332,12 @@
     function closeSidebar() {
       document.getElementById('sidebar-overlay').classList.remove('active');
       document.getElementById('app-sidebar').classList.remove('active');
+    }
+
+    function goToSection(id) {
+      closeSidebar();
+      const target = document.getElementById(id);
+      if (target) window.setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
     }
 
     function handleSidebarLogout() {
