@@ -25,45 +25,78 @@ jobs:
         shell: bash
         run: |
           SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
-
-          echo "Android SDK: $SDK"
-          ls -la "$SDK/build-tools"
-
           TOOLS=$(find "$SDK/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)
-
-          if [ -z "$TOOLS" ]; then
-            echo "ERROR: Android Build Tools not found"
-            exit 1
-          fi
-
-          echo "tools=$TOOLS" >> "$GITHUB_OUTPUT"
-          echo "Using: $TOOLS"
 
           test -x "$TOOLS/apksigner"
           test -x "$TOOLS/aapt"
 
-      - name: Inspect APKs
+          echo "tools=$TOOLS" >> "$GITHUB_OUTPUT"
+
+      - name: Download remote update APK
+        run: |
+          curl -L --fail --show-error \
+            "https://raw.githubusercontent.com/Swrang120/Bodo-Calendar-App/main/app-debug.apk" \
+            -o remote-update.apk
+
+      - name: Compare old and remote APK compatibility
         shell: bash
         env:
           TOOLS: ${{ steps.android.outputs.tools }}
         run: |
-          for APK in app-debug.apk bodo-calendar.apk docs/app-debug.apk; do
-            echo ""
-            echo "=================================="
-            echo "APK: $APK"
-            echo "=================================="
+          set -eu
 
-            if [ ! -f "$APK" ]; then
-              echo "FILE NOT FOUND"
-              continue
-            fi
+          OLD="docs/app-debug.apk"
+          NEW="remote-update.apk"
 
-            echo "--- SHA256 ---"
-            sha256sum "$APK"
+          for APK in "$OLD" "$NEW"; do
+            echo
+            echo "========== $APK =========="
 
-            echo "--- APP DETAILS ---"
-            "$TOOLS/aapt" dump badging "$APK" | head -n 5
+            "$TOOLS/aapt" dump badging "$APK" | head -n 1
 
-            echo "--- SIGNATURE VERIFICATION ---"
-            "$TOOLS/apksigner" verify --verbose --print-certs "$APK" || true
+            "$TOOLS/apksigner" verify --verbose --print-certs "$APK"
+
+            "$TOOLS/apksigner" verify "$APK"
           done
+
+          old_info=$("$TOOLS/aapt" dump badging "$OLD" | head -n 1)
+          new_info=$("$TOOLS/aapt" dump badging "$NEW" | head -n 1)
+
+          old_package=$(echo "$old_info" | sed -n "s/.*name='\([^']*\)'.*/\1/p")
+          new_package=$(echo "$new_info" | sed -n "s/.*name='\([^']*\)'.*/\1/p")
+
+          old_code=$(echo "$old_info" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p")
+          new_code=$(echo "$new_info" | sed -n "s/.*versionCode='\([^']*\)'.*/\1/p")
+
+          old_cert=$("$TOOLS/apksigner" verify --print-certs "$OLD" | grep "Signer #1 certificate SHA-256 digest:" | head -n 1 | awk '{print $NF}')
+          new_cert=$("$TOOLS/apksigner" verify --print-certs "$NEW" | grep "Signer #1 certificate SHA-256 digest:" | head -n 1 | awk '{print $NF}')
+
+          echo
+          echo "OLD PACKAGE: $old_package"
+          echo "NEW PACKAGE: $new_package"
+          echo "OLD VERSION CODE: $old_code"
+          echo "NEW VERSION CODE: $new_code"
+          echo "OLD SIGNER: $old_cert"
+          echo "NEW SIGNER: $new_cert"
+
+          test -n "$old_package"
+          test -n "$new_package"
+          test -n "$old_cert"
+          test -n "$new_cert"
+
+          if [ "$old_package" != "$new_package" ]; then
+            echo "FAIL: Package names do not match"
+            exit 1
+          fi
+
+          if [ "$old_cert" != "$new_cert" ]; then
+            echo "FAIL: Signing certificates do not match"
+            exit 1
+          fi
+
+          if [ "$new_code" -le "$old_code" ]; then
+            echo "FAIL: New versionCode must be higher"
+            exit 1
+          fi
+
+          echo "PASS: APK update compatibility verified"
