@@ -1892,14 +1892,14 @@
     .bodo-auth-divider:before,.bodo-auth-divider:after{content:"";height:1px;flex:1;background:rgba(148,163,184,.2)}
     .bodo-auth-status{min-height:19px;margin-top:14px;color:#C7D2FE;font-size:11px;line-height:1.55;text-align:center;overflow-wrap:anywhere}
     .bodo-auth-footnote{margin-top:12px;color:#8796AE;font-size:10px;line-height:1.5;text-align:center}
-    .bodo-auth-toast{position:fixed;z-index:99999;top:18px;left:50%;transform:translate(-50%,-18px);width:min( calc(100% - 28px),390px);display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:13px;background:#10251B;border:1px solid #22C55E;color:#F0FDF4;box-shadow:0 12px 36px rgba(0,0,0,.38);font-size:13px;font-weight:800;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none}.bodo-auth-toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}.bodo-auth-toast.error{background:#301719;border-color:#EF4444;color:#FEF2F2}.bodo-auth-toast-icon{width:23px;height:23px;flex:0 0 23px;border-radius:50%;display:grid;place-items:center;background:#16A34A;color:#fff;font-size:15px}.bodo-auth-toast.error .bodo-auth-toast-icon{background:#DC2626}
+    .bodo-auth-toast{position:fixed;z-index:2147483647;top:50%;left:50%;transform:translate(-50%,-42%) scale(.96);width:min(calc(100% - 32px),380px);min-height:76px;display:flex;align-items:center;gap:14px;padding:20px 22px;border-radius:18px;background:#10251B;border:1.5px solid #22C55E;color:#F0FDF4;box-shadow:0 0 0 100vmax rgba(2,6,23,.58),0 18px 55px rgba(0,0,0,.48);font-size:15px;font-weight:850;line-height:1.45;opacity:0;visibility:hidden;transition:opacity .22s,transform .22s,visibility .22s;pointer-events:none}.bodo-auth-toast.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}.bodo-auth-toast.error{background:#301719;border-color:#EF4444;color:#FEF2F2}.bodo-auth-toast-icon{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:#16A34A;color:#fff;font-size:20px;font-weight:900}.bodo-auth-toast.error .bodo-auth-toast-icon{background:#DC2626}.bodo-google-button svg.bodo-google-mark{width:30px;height:30px;min-width:30px;display:block;visibility:visible;opacity:1;flex:0 0 30px;overflow:visible}.bodo-google-button{background:#fff!important;color:#3C4043!important;border:1px solid #DADCE0!important}
     @media(max-width:380px){.bodo-auth-gate{padding:12px}.bodo-auth-card{padding:19px;border-radius:20px}.bodo-auth-brand img{width:56px;height:56px;flex-basis:56px}}
     @media(max-height:650px){.bodo-auth-gate{align-items:flex-start}.bodo-auth-card{margin:auto 0}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div id="bodo-auth-toast" class="bodo-auth-toast" role="status" aria-live="polite"><span class="bodo-auth-toast-icon">✓</span><span id="bodo-auth-toast-text"></span></div>
+  <div id="bodo-auth-toast" class="bodo-auth-toast" role="alert" aria-live="assertive"><span class="bodo-auth-toast-icon">✓</span><span id="bodo-auth-toast-text"></span></div>
   <section id="bodo-login-gate" class="bodo-auth-gate" role="dialog" aria-modal="true" aria-labelledby="bodo-login-title">
     <div class="bodo-auth-card">
       <div class="bodo-auth-brand">
@@ -2546,7 +2546,10 @@
       if (icon) icon.textContent = type === "error" ? "!" : "✓";
       toast.classList.add("show");
       clearTimeout(bodoAuthToastTimer);
-      bodoAuthToastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+      toast.classList.remove("show");
+      void toast.offsetWidth;
+      toast.classList.add("show");
+      bodoAuthToastTimer = setTimeout(() => toast.classList.remove("show"), 4200);
     }
 
     function setBodoAuthMode(mode) {
@@ -2637,7 +2640,7 @@
         else if (/already registered|user already exists/i.test(message)) userMessage = "This email already has an account. Choose Sign in and use your existing password.";
         else if (/email not confirmed/i.test(message)) userMessage = "Please verify your email using the confirmation link before signing in.";
         else if (/password should be at least|weak password/i.test(message)) userMessage = "Please choose a stronger password (at least 8 characters).";
-        if (status) status.textContent = userMessage;
+        if (status) status.textContent = "";
         showBodoAuthToast(userMessage, "error");
       } finally {
         if (submit) { submit.disabled = false; submit.textContent = signup ? "Create account" : "Sign in with Email"; }
