@@ -20,17 +20,33 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Locate Android Build Tools
+        id: android
+        shell: bash
+        run: |
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
 
-      - name: Install Android Build Tools
-        run: sdkmanager "build-tools;36.0.0"
+          echo "Android SDK: $SDK"
+          ls -la "$SDK/build-tools"
+
+          TOOLS=$(find "$SDK/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)
+
+          if [ -z "$TOOLS" ]; then
+            echo "ERROR: Android Build Tools not found"
+            exit 1
+          fi
+
+          echo "tools=$TOOLS" >> "$GITHUB_OUTPUT"
+          echo "Using: $TOOLS"
+
+          test -x "$TOOLS/apksigner"
+          test -x "$TOOLS/aapt"
 
       - name: Inspect APKs
+        shell: bash
+        env:
+          TOOLS: ${{ steps.android.outputs.tools }}
         run: |
-          BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
-          export PATH="$BUILD_TOOLS:$PATH"
-
           for APK in app-debug.apk bodo-calendar.apk docs/app-debug.apk; do
             echo ""
             echo "=================================="
@@ -46,8 +62,8 @@ jobs:
             sha256sum "$APK"
 
             echo "--- APP DETAILS ---"
-            aapt dump badging "$APK" | head -n 3
+            "$TOOLS/aapt" dump badging "$APK" | head -n 5
 
             echo "--- SIGNATURE VERIFICATION ---"
-            apksigner verify --verbose --print-certs "$APK" || true
+            "$TOOLS/apksigner" verify --verbose --print-certs "$APK" || true
           done
