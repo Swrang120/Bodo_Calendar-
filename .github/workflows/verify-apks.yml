@@ -1,0 +1,53 @@
+name: Verify Bodo Calendar APKs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android Build Tools
+        run: sdkmanager "build-tools;36.0.0"
+
+      - name: Inspect APKs
+        run: |
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/36.0.0"
+          export PATH="$BUILD_TOOLS:$PATH"
+
+          for APK in app-debug.apk bodo-calendar.apk docs/app-debug.apk; do
+            echo ""
+            echo "=================================="
+            echo "APK: $APK"
+            echo "=================================="
+
+            if [ ! -f "$APK" ]; then
+              echo "FILE NOT FOUND"
+              continue
+            fi
+
+            echo "--- SHA256 ---"
+            sha256sum "$APK"
+
+            echo "--- APP DETAILS ---"
+            aapt dump badging "$APK" | head -n 3
+
+            echo "--- SIGNATURE VERIFICATION ---"
+            apksigner verify --verbose --print-certs "$APK" || true
+          done
