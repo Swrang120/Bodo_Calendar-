@@ -1521,6 +1521,105 @@
       .detection-row { font-size: 9.5px; }
     }
 
+
+    /* Premium notes experience */
+    .notes-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, .98), rgba(15, 23, 42, .98));
+      border: 1px solid rgba(96, 165, 250, .28);
+      box-shadow: 0 12px 28px rgba(2, 6, 23, .28), inset 0 1px 0 rgba(255,255,255,.04);
+    }
+    .notes-header { border-bottom-color: rgba(148, 163, 184, .18); }
+    .notes-title { color: #C4B5FD; }
+    .notes-add-btn {
+      background: linear-gradient(135deg, #8B5CF6, #3B82F6);
+      color: #fff; border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 5px 14px rgba(99,102,241,.25);
+      min-height: 38px; padding: 8px 14px;
+    }
+    .notes-item {
+      background: linear-gradient(135deg, rgba(51,65,85,.72), rgba(30,41,59,.9));
+      border: 1px solid rgba(148,163,184,.2);
+      border-left: 3px solid #8B5CF6;
+      border-radius: 11px; padding: 11px;
+    }
+    .notes-item-title { color: #DDD6FE; }
+    .notes-item-time { color: #93C5FD; }
+    .notes-empty-state {
+      padding: 16px 12px; text-align: center; border-radius: 12px;
+      color: #A5B4FC; background: linear-gradient(135deg,rgba(99,102,241,.10),rgba(14,165,233,.07));
+      border: 1px dashed rgba(129,140,248,.3); font-size: 12px; line-height: 1.6;
+    }
+    .note-composer-box {
+      max-width: 500px; padding: 0; overflow: hidden;
+      border: 1px solid rgba(167,139,250,.55);
+      background: linear-gradient(150deg,#1E293B 0%,#111827 58%,#172554 100%);
+      box-shadow: 0 24px 70px rgba(0,0,0,.55);
+    }
+    .note-composer-head {
+      padding: 18px 18px 14px; display:flex; align-items:center; justify-content:space-between;
+      background: linear-gradient(110deg,rgba(124,58,237,.24),rgba(37,99,235,.15));
+      border-bottom: 1px solid rgba(167,139,250,.2);
+    }
+    .note-composer-kicker { color:#A5B4FC; font-size:10px; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; }
+    .note-composer-heading { color:#F8FAFC; font-size:19px; font-weight:900; margin-top:3px; }
+    .note-composer-date {
+      margin:14px 18px 12px; padding:11px 12px; border-radius:11px;
+      color:#DBEAFE; background:rgba(59,130,246,.12); border:1px solid rgba(96,165,250,.24);
+      font-size:12px; line-height:1.5;
+    }
+    .note-composer-body { padding: 0 18px 18px; display:flex; flex-direction:column; gap:9px; }
+    .note-field-label { color:#C4B5FD; font-size:11px; font-weight:800; letter-spacing:.4px; }
+    .note-composer-input, .note-composer-textarea {
+      width:100%; border:1px solid rgba(148,163,184,.28); border-radius:11px;
+      background:rgba(2,6,23,.55); color:#F8FAFC; padding:12px 13px; font-size:14px;
+      outline:none; transition:border-color .2s,box-shadow .2s;
+    }
+    .note-composer-input:focus, .note-composer-textarea:focus {
+      border-color:#818CF8; box-shadow:0 0 0 3px rgba(99,102,241,.16);
+    }
+    .note-composer-textarea { min-height:132px; resize:vertical; line-height:1.55; }
+    .note-composer-hint { color:#94A3B8; font-size:10px; }
+    .note-composer-actions { display:flex; gap:9px; margin-top:5px; }
+    .note-composer-save {
+      flex:1; min-height:46px; border:0; border-radius:11px; color:#fff; font-weight:900;
+      background:linear-gradient(110deg,#7C3AED,#2563EB); box-shadow:0 8px 18px rgba(79,70,229,.25);
+    }
+    .note-composer-cancel {
+      min-height:46px; padding:0 16px; border:1px solid rgba(148,163,184,.3);
+      border-radius:11px; background:rgba(148,163,184,.08); color:#CBD5E1; font-weight:700;
+    }
+    .sidebar-notes-card {
+      margin-top:13px; padding:12px; border-radius:14px;
+      background:linear-gradient(145deg,rgba(49,46,129,.22),rgba(15,23,42,.92));
+      border:1px solid rgba(129,140,248,.32);
+    }
+    .sidebar-notes-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:9px; }
+    .sidebar-notes-title { color:#C4B5FD; font-size:11px; font-weight:900; letter-spacing:.7px; }
+    .sidebar-notes-count { color:#BFDBFE; background:rgba(59,130,246,.18); border:1px solid rgba(96,165,250,.25); border-radius:20px; padding:2px 8px; font-size:10px; }
+    .sidebar-note-list { display:flex; flex-direction:column; gap:7px; max-height:280px; overflow-y:auto; }
+    .sidebar-note-entry {
+      width:100%; text-align:left; border:1px solid rgba(148,163,184,.16); border-radius:10px;
+      padding:9px 10px; color:#E2E8F0; background:rgba(15,23,42,.7); cursor:pointer;
+    }
+    .sidebar-note-entry:active { transform:scale(.985); }
+    .sidebar-note-entry-title { display:block; font-size:12px; font-weight:800; color:#F1F5F9; overflow-wrap:anywhere; }
+    .sidebar-note-entry-meta { display:flex; justify-content:space-between; gap:8px; margin-top:4px; font-size:9.5px; color:#A5B4FC; }
+    .sidebar-note-empty { color:#94A3B8; font-size:11px; line-height:1.5; padding:8px 2px; }
+    .menu-item-left .menu-icon {
+      width:34px; height:34px; flex:0 0 34px; border-radius:11px; font-size:17px;
+      background:linear-gradient(145deg,rgba(99,102,241,.2),rgba(14,165,233,.13));
+      border:1px solid rgba(129,140,248,.2); box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .sidebar-menu-item { padding:11px 12px; }
+    .sidebar-menu-item:hover .menu-icon { transform:translateY(-1px); filter:brightness(1.18); }
+    .menu-item-left .menu-icon { transition:transform .18s,filter .18s; }
+    @media(max-width:640px) {
+      .note-composer-box { max-height:90vh; }
+      .note-composer-heading { font-size:17px; }
+      .note-composer-textarea { min-height:120px; }
+      .sidebar-notes-list { max-height:240px; }
+    }
+
   </style>
 </head>
 <body>
@@ -1551,6 +1650,16 @@
         <div class="sidebar-menu-item" onclick="goToSection('calendar-main')"><div class="menu-item-left"><span class="menu-icon">🗓️</span><span class="menu-text">Monthly Calendar</span></div><span class="menu-arrow">›</span></div>
         <div class="sidebar-menu-item" onclick="goToSection('news-section')"><div class="menu-item-left"><span class="menu-icon">📡</span><span class="menu-text">Cultural News</span></div><span class="menu-arrow">›</span></div>
       </div>
+
+      <section class="sidebar-notes-card" aria-label="Your saved date notes">
+        <div class="sidebar-notes-heading">
+          <span class="sidebar-notes-title">🗒️ MY SAVED NOTES</span>
+          <span class="sidebar-notes-count" id="sidebar-notes-count">0 NOTES</span>
+        </div>
+        <div class="sidebar-note-list" id="sidebar-note-list">
+          <div class="sidebar-note-empty">Your saved date notes will appear here.</div>
+        </div>
+      </section>
 
       <!-- HELP & SUPPORT SECTION (Matches screenshot) -->
       <div class="sidebar-section-label">APP VERSION & UPDATES</div>
@@ -1761,16 +1870,6 @@
         <button class="notes-add-btn" id="btn-toggle-add-note" onclick="toggleAddNoteForm()">
           + Note Likhein
         </button>
-      </div>
-
-      <!-- Add Note Form -->
-      <div class="notes-form" id="notes-add-form" style="display: none;">
-        <input type="text" id="note-input-title" class="notes-input" placeholder="Note ka Naam / Title (e.g. 5 Tarikh Ka Kaam)...">
-        <textarea id="note-input-content" class="notes-textarea" placeholder="Note ki jankari / Yaadasht likhein..."></textarea>
-        <div class="notes-form-actions">
-          <button class="notes-save-btn" onclick="saveCurrentDateNote()">💾 Save Note</button>
-          <button class="notes-cancel-btn" onclick="toggleAddNoteForm(false)">Cancel</button>
-        </div>
       </div>
 
       <!-- Notes List for Selected Date -->
@@ -1985,6 +2084,31 @@
         <p style="margin-top: 8px;"><strong>3. Contact:</strong> For inquiries and support, contact <strong>sboro3235@gmail.com</strong>.</p>
       </div>
       <button class="modal-btn-submit" onclick="closeModal('modal-terms')" style="margin-top: 14px;">Theek Hai (Close)</button>
+    </div>
+  </div>
+
+  <!-- Premium Date Note Composer -->
+  <div class="modal-overlay" id="modal-note-composer" onclick="if(event.target===this) closeNoteComposer()">
+    <div class="modal-box note-composer-box">
+      <div class="note-composer-head">
+        <div>
+          <div class="note-composer-kicker">PERSONAL DATE REMINDER</div>
+          <div class="note-composer-heading">✍️ Create a Note</div>
+        </div>
+        <button class="modal-close" onclick="closeNoteComposer()" aria-label="Close note editor">✕</button>
+      </div>
+      <div class="note-composer-date" id="note-composer-date">Selected calendar date</div>
+      <div class="note-composer-body">
+        <label class="note-field-label" for="note-input-title">NOTE TITLE</label>
+        <input type="text" id="note-input-title" class="note-composer-input" maxlength="90" placeholder="e.g. Important work, meeting, reminder">
+        <label class="note-field-label" for="note-input-content">NOTE DETAILS</label>
+        <textarea id="note-input-content" class="note-composer-textarea" maxlength="1200" placeholder="Write your reminder or details here..."></textarea>
+        <div class="note-composer-hint">🔒 Saved privately on this device. No account needed.</div>
+        <div class="note-composer-actions">
+          <button class="note-composer-save" onclick="saveCurrentDateNote()">💾 Save Note</button>
+          <button class="note-composer-cancel" onclick="closeNoteComposer()">Cancel</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2607,12 +2731,13 @@
     }
 
     function selectDate(dateObj) {
-      selectedDate = dateObj;
+      selectedDate = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      displayedMonth = selectedDate.getMonth() + 1;
+      displayedYear = selectedDate.getFullYear();
       renderCalendar();
-      updateDetectionCard(dateObj);
+      updateDetectionCard(selectedDate);
       renderNotesForSelectedDate();
-      // Directly open note creation form for this date (e.g. date 5 clicked)
-      toggleAddNoteForm(true);
+      openNoteComposer();
     }
 
     function selectForecastDay(offset) {
@@ -2662,21 +2787,25 @@
       } catch (e) {}
     }
 
+    function openNoteComposer() {
+      const bDate = getBodoDate(selectedDate);
+      const dateEl = document.getElementById("note-composer-date");
+      if (dateEl) dateEl.textContent = `📅 ${bDate.bDay} ${bDate.bMonthName} • ${selectedDate.getDate()} ${ENG_MONTH_NAMES[selectedDate.getMonth()]} ${selectedDate.getFullYear()} • ${bDate.bodoWeekday}`;
+      openModal("modal-note-composer");
+      window.setTimeout(() => document.getElementById("note-input-title")?.focus(), 120);
+    }
+
+    function closeNoteComposer() {
+      closeModal("modal-note-composer");
+    }
+
+    // Backward-compatible helper used by the empty-state link.
     function toggleAddNoteForm(show) {
-      const form = document.getElementById("notes-add-form");
-      const btn = document.getElementById("btn-toggle-add-note");
-      if (!form || !btn) return;
-      if (show === undefined) {
-        show = (form.style.display === "none");
+      if (show === false) {
+        closeNoteComposer();
+        return;
       }
-      form.style.display = show ? "flex" : "none";
-      btn.textContent = show ? "✕ Form Band Karein" : "+ Note Likhein";
-      if (show) {
-        const titleInput = document.getElementById("note-input-title");
-        if (titleInput) {
-          titleInput.focus();
-        }
-      }
+      openNoteComposer();
     }
 
     function saveCurrentDateNote() {
@@ -2711,6 +2840,8 @@
       toggleAddNoteForm(false);
       renderNotesForSelectedDate();
       renderCalendar();
+      renderSidebarNotes();
+      closeNoteComposer();
       alert(`✅ Note safaltapoorvak save ho gaya!\nTarikh: ${newNote.bodoDateStr}`);
     }
 
@@ -2723,6 +2854,7 @@
       saveUserNotes(notes);
       renderNotesForSelectedDate();
       renderCalendar();
+      renderSidebarNotes();
     }
 
     function toggleNoteComplete(noteId) {
@@ -2732,6 +2864,7 @@
         note.isCompleted = !note.isCompleted;
         saveUserNotes(notes);
         renderNotesForSelectedDate();
+        renderSidebarNotes();
       }
     }
 
@@ -2776,6 +2909,50 @@
           </button>
         </div>
       `).join('');
+      renderSidebarNotes();
+    }
+
+    function renderSidebarNotes() {
+      const list = document.getElementById("sidebar-note-list");
+      const count = document.getElementById("sidebar-notes-count");
+      if (!list || !count) return;
+
+      const notes = getUserNotes().sort((a, b) => {
+        const dateCompare = String(b.dateKey || "").localeCompare(String(a.dateKey || ""));
+        return dateCompare || String(b.createdAt || "").localeCompare(String(a.createdAt || ""));
+      });
+      count.textContent = `${notes.length} ${notes.length === 1 ? "NOTE" : "NOTES"}`;
+
+      if (!notes.length) {
+        list.innerHTML = '<div class="sidebar-note-empty">No notes saved yet. Tap a calendar date and add your first reminder.</div>';
+        return;
+      }
+
+      const todayKey = getDateKey(getTodayDate());
+      list.innerHTML = notes.map(note => {
+        const isToday = note.dateKey === todayKey;
+        const dateParts = String(note.dateKey || "").split("-");
+        const dateLabel = dateParts.length === 3 ? `${dateParts[2]} ${ENG_MONTH_NAMES[Number(dateParts[1]) - 1] || ""} ${dateParts[0]}` : "Saved date";
+        return `<button class="sidebar-note-entry" onclick="openSidebarNote('${escapeHtml(note.dateKey)}')">
+          <span class="sidebar-note-entry-title">${isToday ? "📍 " : "🗓️ "}${escapeHtml(note.title || "Note")}</span>
+          <span class="sidebar-note-entry-meta"><span>${isToday ? "TODAY" : dateLabel}</span><span>${note.isCompleted ? "✓ Done" : "○ Pending"}</span></span>
+        </button>`;
+      }).join("");
+    }
+
+    function openSidebarNote(dateKey) {
+      const parts = String(dateKey).split("-").map(Number);
+      if (parts.length !== 3 || !parts.every(Number.isFinite)) return;
+      selectedDate = new Date(parts[0], parts[1] - 1, parts[2]);
+      displayedMonth = selectedDate.getMonth() + 1;
+      displayedYear = selectedDate.getFullYear();
+      renderCalendar();
+      updateDetectionCard(selectedDate);
+      renderNotesForSelectedDate();
+      closeSidebar();
+      window.setTimeout(() => {
+        document.getElementById("date-notes-card")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 180);
     }
 
     function escapeHtml(text) {
