@@ -1687,9 +1687,9 @@
 .sidebar-content-body .calendar-grid{min-width:500px}
 .sidebar-content-body .notes-add-btn,.sidebar-content-body button{min-height:40px}
 .sidebar-content-body .ticker-container{max-height:65vh;overflow-y:auto}
-.sidebar-scrollable.is-viewing .sidebar-quick-access{display:none}
+.sidebar-scrollable.is-viewing > :not(#sidebar-content-view){display:none!important}
+.sidebar-scrollable.is-viewing #sidebar-content-view{display:block}
 .sidebar-scrollable.is-viewing .sidebar-content-view{display:block}
-.sidebar-scrollable.is-viewing .sidebar-notes-card{display:none}
 
   
     /* Readability and contrast pass: mobile-first text sizing and accessible colors */
@@ -1950,7 +1950,7 @@
 
     <div class="sidebar-scrollable">
       <section class="sidebar-content-view" id="sidebar-content-view" aria-live="polite">
-  <button class="sidebar-content-back" type="button" onclick="closeSidebarSection()">‹ <span>Back to Menu</span></button>
+  <button class="sidebar-content-back" type="button" onclick="closeSidebarSection()" aria-label="Close section and return to menu">✕ <span>Back to Menu</span></button>
   <div class="sidebar-content-heading" id="sidebar-content-heading">Section</div>
   <div class="sidebar-content-body" id="sidebar-content-body"></div>
 </section>
