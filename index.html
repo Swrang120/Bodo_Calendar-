@@ -2231,14 +2231,14 @@
         <button class="nav-btn" onclick="changeMonth(1)">▶</button>
       </div>
 
-      <div class="weekdays-header">
-        <div class="weekday-item sun">Rabi</div>
-        <div class="weekday-item">Som</div>
-        <div class="weekday-item">Mongol</div>
-        <div class="weekday-item">Budh</div>
-        <div class="weekday-item">Brihos</div>
-        <div class="weekday-item">Sakru</div>
-        <div class="weekday-item">Shani</div>
+      <div class="weekdays-header" aria-label="Bodo days of the week">
+        <div class="weekday-item sun" title="Rabibar">रबि</div>
+        <div class="weekday-item" title="Sombar">सम</div>
+        <div class="weekday-item" title="Mongolbar">मंगल</div>
+        <div class="weekday-item" title="Budhbar">बुध</div>
+        <div class="weekday-item" title="Brihospatibar">बिस्थि</div>
+        <div class="weekday-item" title="Sakrubar">सुखुर</div>
+        <div class="weekday-item" title="Shanibar">सुनि</div>
       </div>
 
       <div class="grid-days" id="calendar-grid">
@@ -2804,21 +2804,22 @@
     };
 
     const BODO_MONTHS = [
-      { name: "Bwisag", dev: "Bwisag", ritu: "Spring (Basanta)", days: 31 },
-      { name: "Jeth", dev: "Jeth", ritu: "Summer (Grishma)", days: 31 },
-      { name: "Aasar", dev: "Aasar", ritu: "Monsoon (Barsha)", days: 31 },
-      { name: "Sawan", dev: "Sawan", ritu: "Monsoon (Barsha)", days: 31 },
-      { name: "Bhadra", dev: "Bhadra", ritu: "Monsoon (Barsha)", days: 31 },
-      { name: "Aasin", dev: "Aasin", ritu: "Autumn (Swrwt)", days: 30 },
-      { name: "Kati", dev: "Kati", ritu: "Autumn (Swrwt)", days: 30 },
-      { name: "Aghon", dev: "Aghon", ritu: "Late Autumn (Hemanta)", days: 30 },
-      { name: "Push", dev: "Push", ritu: "Winter (Gajang)", days: 30 },
-      { name: "Magh", dev: "Magh", ritu: "Winter (Gajang)", days: 30 },
-      { name: "Fagun", dev: "Fagun", ritu: "Late Winter", days: 30 },
-      { name: "Chaitra", dev: "Chaitra", ritu: "Spring (Basanta)", days: 30 }
+      { name: "Bwisag", dev: "बैसाग", ritu: "Spring (Basanta)", days: 31 },
+      { name: "Jeth", dev: "जेथो", ritu: "Summer (Grishma)", days: 31 },
+      { name: "Aasar", dev: "आसार", ritu: "Monsoon (Barsha)", days: 31 },
+      { name: "Sawan", dev: "सावन", ritu: "Monsoon (Barsha)", days: 31 },
+      { name: "Bhadra", dev: "भाद्र", ritu: "Monsoon (Barsha)", days: 31 },
+      { name: "Aasin", dev: "आसिन", ritu: "Autumn (Swrwt)", days: 30 },
+      { name: "Kati", dev: "खाथि", ritu: "Autumn (Swrwt)", days: 30 },
+      { name: "Aghon", dev: "आघन", ritu: "Late Autumn (Hemanta)", days: 30 },
+      { name: "Push", dev: "फुष", ritu: "Winter (Gajang)", days: 30 },
+      { name: "Magh", dev: "माघ", ritu: "Winter (Gajang)", days: 30 },
+      { name: "Fagun", dev: "फागुन", ritu: "Late Winter", days: 30 },
+      { name: "Chaitra", dev: "चैत्र", ritu: "Spring (Basanta)", days: 30 }
     ];
 
     const WEEKDAYS_BODO = ["Rabibar", "Sombar", "Mongolbar", "Budhbar", "Brihospatibar", "Sakrubar", "Shanibar"];
+    const WEEKDAYS_BODO_DEV = ["रबि", "सम", "मंगल", "बुध", "बिस्थि", "सुखुर", "सुनि"];
     const WEEKDAYS_ENG = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     const ENG_MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -3383,12 +3384,13 @@
       const daysInMonth = new Date(displayedYear, displayedMonth, 0).getDate();
       const startingDay = firstOfMonth.getDay(); // 0 = Sun
 
-      document.getElementById('nav-eng-title').textContent = `${ENG_MONTH_NAMES[displayedMonth - 1]} ${displayedYear} (English)`;
+
       
       // Active Bodo Month matching selected date (e.g. Aasin for Sep 22)
       const activeBodo = (selectedDate.getMonth() + 1 === displayedMonth && selectedDate.getFullYear() === displayedYear)
         ? getBodoDate(selectedDate)
         : getBodoDate(new Date(displayedYear, displayedMonth - 1, 15));
+      document.getElementById('nav-eng-title').textContent = `${activeBodo.bDevName} • ${displayedYear}`;
 
       document.getElementById('nav-bodo-title').innerHTML = `${activeBodo.bMonthName} <span style="font-size: 13px; font-weight: 700; color: var(--aronai-gold-light);">(${activeBodo.bDevName})</span> • ${activeBodo.bYear} B.S.`;
 
