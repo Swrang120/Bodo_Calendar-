@@ -1910,7 +1910,7 @@
           <div>
             <div style="font-size: 10px; color: var(--aronai-gold-light); font-weight: 800; letter-spacing: 1px;">AJJ KA DIN / DIN-LIR</div>
             <div class="bodo-date-main" id="hero-bodo-date">
-              11 Aasin <span class="bodo-date-dev">(आसिन / आहिन)</span>
+              -- <span class="bodo-date-dev">(आज की बोडो तारीख लोड हो रही है)</span>
             </div>
             <div class="bodo-year-sub" id="hero-bodo-year">
               Bodo San 1433 • Swrwt Ritu (Autumn)
@@ -1918,11 +1918,11 @@
           </div>
           <div id="live-calendar-sync" style="margin-top:8px; padding:8px 10px; border:1px solid rgba(212,175,55,.45); border-radius:10px; background:rgba(15,23,42,.78); color:#fff; font-size:10px; line-height:1.45;">
             <div style="font-weight:800; color:var(--aronai-gold-light);">LIVE CALENDAR SYNC</div>
-            <div id="live-calendar-sync-text">English: September 2026 • Bodo: Aasin • Assamese Solar: Ahin</div>
+            <div id="live-calendar-sync-text">आज की तारीख लोड हो रही है…</div>
           </div>
           <div class="english-date-pill" onclick="resetToToday()">
             <div class="lbl">English Date</div>
-            <div class="val" id="hero-eng-date">21 September</div>
+            <div class="val" id="hero-eng-date">Today</div>
             <div class="day" id="hero-eng-day">Monday</div>
           </div>
         </div>
@@ -1933,8 +1933,8 @@
     <div class="forecast-row" id="forecast-main">
       <div class="forecast-card today" id="card-today" onclick="selectForecastDay(0)">
         <div class="forecast-day-label">AJJ (TODAY)</div>
-        <div class="forecast-bodo-date" id="fc-today-bodo">3 Aasin</div>
-        <div class="forecast-eng-date" id="fc-today-eng">26 Sep • Sat</div>
+        <div class="forecast-bodo-date" id="fc-today-bodo">Today</div>
+        <div class="forecast-eng-date" id="fc-today-eng">Loading…</div>
       </div>
       <div class="forecast-card" id="card-tomorrow" onclick="selectForecastDay(1)">
         <div class="forecast-day-label">GABUN (TOMORROW)</div>
@@ -1962,7 +1962,7 @@
       <div class="detection-body">
         <div class="detection-row">
           <span class="detection-label">📅 Tarikh:</span>
-          <span class="detection-val" id="det-date-str">3 Aasin / 21 September (Sombar)</span>
+          <span class="detection-val" id="det-date-str">आज की तारीख लोड हो रही है…</span>
         </div>
         <div class="detection-row">
           <span class="detection-label">🪔 Puja / Parva:</span>
@@ -2003,7 +2003,7 @@
         <button class="nav-btn" onclick="changeMonth(-1)">◀</button>
         <div class="month-title-wrap">
           <div class="month-title-bodo" id="nav-bodo-title">Bhadra - Aasin (1433 B.S.)</div>
-          <div class="month-title-eng" id="nav-eng-title">September 2026 (English)</div>
+          <div class="month-title-eng" id="nav-eng-title">Current month (English)</div>
         </div>
         <button class="nav-btn" onclick="changeMonth(1)">▶</button>
       </div>
@@ -2251,7 +2251,7 @@
     const SUPABASE_KEY = "sb_publishable_KzTjI1ao6jTf0MKNTSD6JQ_Iigfvhrx";
 
     // Traditional Sankranti transition days for 2026 (Solar Calendar)
-    // Sep 19 = Aasin 1, Sep 20 = Aasin 2, Sep 21 = Aasin 3
+    // Verified 2026 Bodo solar transitions. Aghon 1 = 17 Nov 2026; Push 1 = 17 Dec 2026.
     const SANKRANTI_DAYS_2026 = {
       1: 16,  // Jan 16 -> Magh 1
       2: 16,  // Feb 16 -> Fagun 1
@@ -2387,9 +2387,10 @@
     }
 
     // Current State
-    let displayedYear = 2026;
-    let displayedMonth = getTodayDate().getMonth() + 1; // 1-indexed
-    let selectedDate = getTodayDate(); // Dynamic today (e.g. Sep 22, 2026)
+    // Initialize every date-driven view from the visitor's device-local date.
+    let selectedDate = getTodayDate();
+    let displayedYear = selectedDate.getFullYear();
+    let displayedMonth = selectedDate.getMonth() + 1; // 1-indexed
 
     // Sidebar Drawer Functions (Free access; no account required)
     function openSidebar() {
@@ -3207,7 +3208,7 @@
         category: "History",
         description: "Historical chronicles show the resilience of the Bodo people upholding self-determination, rich culture, and the sacred Bathou traditions across Bodoland.",
         dateLabel: "Today",
-        fullDate: "3 Aasin / 21 September"
+        fullDate: "Today"
       },
       {
         id: "default_2",
