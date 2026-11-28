@@ -1723,6 +1723,44 @@
     }
 
   
+
+    /* Bodo Heritage daily fact is accessible through the sidebar only. */
+    #bodo-culture-card { display:none !important; }
+    #sidebar-content-body #bodo-culture-card {
+      display:block !important;
+      margin:0 0 14px !important;
+      padding:18px !important;
+      border:1px solid rgba(129,140,248,.65) !important;
+      border-left:4px solid #8B5CF6 !important;
+      border-radius:16px !important;
+      background:linear-gradient(145deg,#1a1f36,#202b43) !important;
+      color:#F8FAFC !important;
+      box-shadow:0 10px 28px rgba(0,0,0,.22);
+      font-family:inherit;
+    }
+    #bodo-culture-card .bodo-culture-kicker {
+      color:#C7D2FE !important;
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.8px;
+      line-height:1.5;
+      margin-bottom:10px;
+    }
+    #bodo-culture-card #culture-title {
+      margin:0 0 10px !important;
+      color:#FFFFFF !important;
+      font-size:17px !important;
+      line-height:1.45 !important;
+      font-weight:800;
+    }
+    #bodo-culture-card #culture-desc {
+      margin:0 !important;
+      color:#E2E8F0 !important;
+      font-size:14px !important;
+      line-height:1.75 !important;
+      overflow-wrap:anywhere;
+    }
+
     /* Cultural News is available from the sidebar only, not as a duplicate page section. */
     #news-section, #news-container { display:none !important; }
     #sidebar-content-body #news-section { display:flex !important; }
@@ -1767,6 +1805,7 @@
         <div class="sidebar-menu-item" onclick="goToSection('smart-detection-card')"><div class="menu-item-left"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18M5 21V8l7-4 7 4v13M9 21v-6h6v6M8 10h2m4 0h2"/></svg></span><span class="menu-text">Holiday & Puja Details</span></div><span class="menu-arrow">›</span></div>
         <div class="sidebar-menu-item" onclick="goToSection('date-notes-card')"><div class="menu-item-left"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 14h8m-8 4h8"/></svg></span><span class="menu-text">Date Notes & Reminders</span></div><span class="menu-arrow">›</span></div>
         <div class="sidebar-menu-item" onclick="goToSection('calendar-main')"><div class="menu-item-left"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3v3m10-3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Zm3 7h2m3 0h2m-7 4h2m3 0h2"/></svg></span><span class="menu-text">Monthly Calendar</span></div><span class="menu-arrow">›</span></div>
+                <div class="sidebar-menu-item" onclick="goToSection('bodo-culture-card')"><div class="menu-item-left"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4c-8 0-14 4-14 11a5 5 0 0 0 5 5c7 0 9-8 9-16ZM4 21c2-5 6-9 12-13"/></svg></span><span class="menu-text">Bodo Heritage & Daily Fact</span></div><span class="menu-arrow">›</span></div>
         <div class="sidebar-menu-item" onclick="goToSection('news-section')"><div class="menu-item-left"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10a12 12 0 0 1 16 0M7 13a8 8 0 0 1 10 0m-7 3a3 3 0 0 1 4 0m-2 4h.01"/></svg></span><span class="menu-text">Cultural News</span></div><span class="menu-arrow">›</span></div>
       </div>
 
@@ -2022,6 +2061,14 @@
         <!-- Day cells populated by JavaScript -->
       </div>
     </div>
+
+
+    <!-- Bodo Heritage & Daily Fact: rendered inside the sidebar only -->
+    <section id="bodo-culture-card" class="bodo-culture-card" aria-live="polite">
+      <div class="bodo-culture-kicker">🌿 BODO HERITAGE & DAILY FACT</div>
+      <h3 id="culture-title">Loading today's cultural fact…</h3>
+      <p id="culture-desc">Please wait…</p>
+    </section>
 
     <!-- Live Cultural Research Ticker -->
     <div class="section-title" id="news-section">
@@ -2409,6 +2456,7 @@
     let sidebarMovedNodes = [];
     let sidebarRestoreMarker = null;
     const sidebarSectionTitles = {
+      "bodo-culture-card":"Bodo Heritage & Daily Fact",
       "daily-bulletin":"Today's Bulletin",
       "hero-date-card":"Today's Bodo Date",
       "smart-detection-card":"Holiday & Puja Details",
@@ -3366,6 +3414,78 @@
         loadAdsterraBanner();
       }, 1200);
     }
+
+
+    // Daily Bodo cultural fact. The same local-calendar day shows the same fact to every visitor.
+    (() => {
+      const bodoFacts = [
+        {
+          title: "बाथौ धर्म और सिजू पौधा (Bathou & Siju)",
+          desc: "पारंपरिक बाथौ धर्म में 'सिजू' (Siju) के पौधे को सर्वोच्च ईश्वर 'बाथौब्राई' (Bathoubwrai) का प्रतीक माना जाता है। इसके चारों ओर बांस की 18 जोड़ी खूंटियों से घेरा (Bathou Gwdan) बनाया जाता है।"
+        },
+        {
+          title: "दोखोना (Dokhona) - पारंपरिक परिधान",
+          desc: "दोखोना बोडो महिलाओं का पारंपरिक परिधान है। इसे हाथ से बुना जाता है और इस पर 'आगोर' (Agor) नामक खूबसूरत पारंपरिक फूलों और ज्यामितीय आकृतियों की कढ़ाई की जाती है।"
+        },
+        {
+          title: "सिफुंग (Sifung) - पारंपरिक बांसुरी",
+          desc: "सिफुंग एक लंबी बांसुरी है जो सामान्य बांसुरी से लंबी होती है और इसमें 5 छिद्र होते हैं। इसकी मधुर और गहरी ध्वनि बोडो लोक संगीत की आत्मा मानी जाती है।"
+        },
+        {
+          title: "खाम (Kham) - पारंपरिक ढोल",
+          desc: "खाम लकड़ी और बकरी की खाल से बना एक बड़ा पारंपरिक ढोल है। इसे बाथौ पूजा और बागुरुम्बा नृत्य के दौरान विशेष ताल देने के लिए बजाया जाता है।"
+        },
+        {
+          title: "बागुरुम्बा (Bagurumba) - तितली नृत्य",
+          desc: "बागुरुम्बा बोडो समुदाय का सबसे प्रसिद्ध लोक नृत्य है। इसे 'तितली नृत्य' भी कहा जाता है क्योंकि इसमें महिलाएं तितलियों और पक्षियों की कोमल चाल की नकल करती हैं।"
+        },
+        {
+          title: "जौ गिसि (Jou Gishi) - पारंपरिक पेय",
+          desc: "चावल से तैयार किया जाने वाला 'जौ' (Jou) बोडो संस्कृति और मेहमाननवाजी का एक महत्वपूर्ण हिस्सा है, जिसे त्योहारों और सामाजिक अवसरों पर परोसा जाता है।"
+        },
+        {
+          title: "सेरजा (Serja) - चार तारों वाला वाद्ययंत्र",
+          desc: "सेरजा एक पारंपरिक वाद्ययंत्र है जो वायलिन जैसा दिखता है। इसे लकड़ी से तराशकर बनाया जाता है और धनुष (bow) की मदद से बजाया जाता है।"
+        },
+        {
+          title: "खेराई पूजा (Kherai Puja)",
+          desc: "खेराई बोडो समुदाय का सबसे बड़ा धार्मिक उत्सव है। इसमें 'दौदिनी' (Doudini) नामक महिला पुजारी पारंपरिक संगीत की धुन पर देवताओं को प्रसन्न करने के लिए नृत्य करती हैं।"
+        },
+        {
+          title: "एरी सिल्क (Endi / Eri Silk)",
+          desc: "बोडो बुनकर सदियों से 'एंडी' (Eri) रेशम के कीड़ों से धागा निकालकर गर्म और टिकाऊ शॉल (Endi Chadar) बुनने की कला में माहिर रहे हैं।"
+        },
+        {
+          title: "गमोसा / आरनाई (Aronai)",
+          desc: "आरनाई एक छोटा पारंपरिक स्कार्फ है जो सम्मान और गौरव का प्रतीक है। बोडो समाज में किसी भी मेहमान का स्वागत आरनाई पहनाकर किया जाता है।"
+        }
+      ];
+
+      function loadDailyBodoFact() {
+        const title = document.getElementById("culture-title");
+        const desc = document.getElementById("culture-desc");
+        if (!title || !desc) return;
+
+        const now = new Date();
+        const localMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const dayOfYear = Math.floor((localMidnight - new Date(now.getFullYear(), 0, 0)) / 86400000);
+        const factIndex = (dayOfYear - 1) % bodoFacts.length;
+        const fact = bodoFacts[factIndex];
+
+        title.textContent = fact.title;
+        desc.textContent = fact.desc;
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", loadDailyBodoFact, { once:true });
+      } else {
+        loadDailyBodoFact();
+      }
+      window.addEventListener("focus", loadDailyBodoFact);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) loadDailyBodoFact();
+      });
+    })();
 
     function loadAdsterraBanner() {
       const host = document.getElementById('adsterra-banner-container');
