@@ -1949,12 +1949,6 @@
     </div>
 
     <div class="sidebar-scrollable">
-      <section id="bodo-auth-panel" aria-label="Google account" style="margin:12px 12px 14px;padding:13px;border:1px solid rgba(129,140,248,.32);border-radius:14px;background:linear-gradient(135deg,rgba(30,41,59,.92),rgba(15,23,42,.96));">
-        <div style="font-size:11px;font-weight:900;letter-spacing:.7px;color:#C4B5FD;margin-bottom:8px;">GOOGLE ACCOUNT</div>
-        <div id="bodo-auth-status" aria-live="polite" style="font-size:12px;color:#CBD5E1;line-height:1.45;margin-bottom:10px;">Google sign-in is required to access the calendar.</div>
-        <button id="bodo-google-signin" type="button" onclick="signInToBodoCalendar()" style="width:100%;min-height:44px;border:1px solid rgba(148,163,184,.35);border-radius:11px;background:#F8FAFC;color:#111827;font-size:13px;font-weight:800;cursor:pointer;">Continue with Google</button>
-        <button id="bodo-google-signout" type="button" onclick="signOutFromBodoCalendar()" hidden style="width:100%;min-height:44px;margin-top:8px;border:1px solid rgba(248,113,113,.35);border-radius:11px;background:rgba(127,29,29,.18);color:#FCA5A5;font-size:13px;font-weight:800;cursor:pointer;">Sign out</button>
-      </section>
       <section class="sidebar-content-view" id="sidebar-content-view" aria-live="polite">
   <button class="sidebar-content-back" type="button" onclick="closeSidebarSection()">‹ <span>Back to Menu</span></button>
   <div class="sidebar-content-heading" id="sidebar-content-heading">Section</div>
@@ -2055,6 +2049,13 @@
         </div>
       </div>
     </div>
+    <section id="bodo-auth-panel" aria-label="Google account" style="flex:0 0 auto;margin:10px 14px 14px;padding:15px;border:1px solid rgba(129,140,248,.38);border-radius:17px;background:linear-gradient(145deg,#17243A,#0B1424);box-shadow:0 10px 28px rgba(0,0,0,.28);">
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;"><span aria-hidden="true" style="width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:rgba(99,102,241,.18);color:#C4B5FD;font-size:16px;">G</span><div style="font-size:12px;font-weight:900;letter-spacing:.8px;color:#C4B5FD;">GOOGLE ACCOUNT</div></div>
+      <div id="bodo-auth-status" aria-live="polite" style="font-size:12px;color:#E2E8F0;line-height:1.5;margin-bottom:11px;overflow-wrap:anywhere;">Google sign-in is required to access the calendar.</div>
+      <button id="bodo-google-signin" type="button" onclick="signInToBodoCalendar()" style="width:100%;min-height:46px;border:1px solid #DADCE0;border-radius:12px;background:#FFFFFF;color:#3C4043;font-size:13px;font-weight:850;cursor:pointer;">Continue with Google</button>
+      <button id="bodo-google-switch" type="button" onclick="switchBodoGoogleAccount()" hidden style="width:100%;min-height:46px;margin-top:8px;border:1px solid rgba(129,140,248,.55);border-radius:12px;background:rgba(99,102,241,.14);color:#E0E7FF;font-size:13px;font-weight:850;cursor:pointer;">Switch Google Account</button>
+      <button id="bodo-google-signout" type="button" onclick="signOutFromBodoCalendar()" hidden style="width:100%;min-height:48px;margin-top:9px;border:1px solid rgba(248,113,113,.38);border-radius:12px;background:linear-gradient(135deg,rgba(127,29,29,.34),rgba(69,10,10,.4));color:#FCA5A5;font-size:14px;font-weight:900;letter-spacing:.2px;cursor:pointer;">↪ &nbsp; LOGOUT</button>
+    </section>
   </aside>
 
   <div class="aronai-ribbon"></div>
@@ -2514,6 +2515,7 @@
       const status = document.getElementById("bodo-auth-status");
       const signIn = document.getElementById("bodo-google-signin");
       const signOut = document.getElementById("bodo-google-signout");
+      const switchAccount = document.getElementById("bodo-google-switch");
       const sidebarEmail = document.getElementById("bodo-sidebar-user-email");
       const headerButton = document.getElementById("bodo-header-google-btn");
       const loginGate = document.getElementById("bodo-login-gate");
@@ -2527,8 +2529,9 @@
         if (status) status.textContent = "Signed in as " + displayName + (email ? " • " + email : "");
         if (signIn) signIn.hidden = true;
         if (signOut) signOut.hidden = false;
+        if (switchAccount) switchAccount.hidden = false;
         if (sidebarEmail) sidebarEmail.textContent = email || displayName;
-        if (headerButton) { headerButton.textContent = "Sign out"; headerButton.disabled = false; headerButton.title = email ? "Signed in as " + email + " — click to sign out" : "Sign out"; headerButton.onclick = signOutFromBodoCalendar; }
+        if (headerButton) { headerButton.textContent = "Google Account"; headerButton.disabled = false; headerButton.title = email ? "Connected: " + email : "Google Account"; headerButton.onclick = openSidebar; }
         if (gateButton) { gateButton.disabled = false; setBodoGoogleButtonLabel(gateButton, "Continue with Google"); }
       } else {
         if (loginGate) loginGate.style.display = "flex";
@@ -2536,6 +2539,7 @@
         if (status) status.textContent = "Sign in with Google or your email and password to access the calendar.";
         if (signIn) signIn.hidden = false;
         if (signOut) signOut.hidden = true;
+        if (switchAccount) switchAccount.hidden = true;
         if (sidebarEmail) sidebarEmail.textContent = "Sign in required";
         if (headerButton) { headerButton.textContent = "Sign in"; headerButton.disabled = false; headerButton.title = "Sign in to Bodo Calendar"; headerButton.onclick = () => document.getElementById("bodo-login-gate")?.scrollIntoView(); }
         if (gateButton) { gateButton.disabled = false; setBodoGoogleButtonLabel(gateButton, "Continue with Google"); }
@@ -2743,6 +2747,11 @@
       }
     }
 
+    async function switchBodoGoogleAccount() {
+      // Google account chooser displays accounts available in this browser/device.
+      await signInToBodoCalendar();
+    }
+
     async function signOutFromBodoCalendar() {
       const client = await initializeBodoGoogleAuth();
       if (!client) return;
@@ -2763,6 +2772,7 @@
     // Explicit globals are required because the page buttons use inline onclick handlers.
     window.signInToBodoCalendar = signInToBodoCalendar;
     window.signOutFromBodoCalendar = signOutFromBodoCalendar;
+    window.switchBodoGoogleAccount = switchBodoGoogleAccount;
 
     // Traditional Sankranti transition days for 2026 (Solar Calendar)
     // Verified 2026 Bodo solar transitions. Aghon 1 = 17 Nov 2026; Push 1 = 17 Dec 2026.
