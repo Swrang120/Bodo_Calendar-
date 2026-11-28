@@ -1620,6 +1620,12 @@
       .sidebar-notes-list { max-height:240px; }
     }
 
+.sidebar-note-row{display:flex;align-items:stretch;gap:6px}
+.sidebar-note-open{flex:1;min-width:0;text-align:left;border:1px solid rgba(148,163,184,.16);border-radius:10px;padding:9px 10px;color:#E2E8F0;background:linear-gradient(135deg,rgba(30,41,59,.96),rgba(15,23,42,.94));cursor:pointer}
+.sidebar-note-open:active{transform:scale(.985)}
+.sidebar-note-delete{width:38px;flex:0 0 38px;border:1px solid rgba(248,113,113,.24);border-radius:10px;color:#FCA5A5;background:linear-gradient(145deg,rgba(127,29,29,.25),rgba(69,10,10,.35));font-size:15px;cursor:pointer}
+.sidebar-note-delete:hover{background:rgba(220,38,38,.25);border-color:rgba(248,113,113,.5)}
+.sidebar-note-expiry{margin-top:9px;padding:8px 9px;border-radius:9px;color:#94A3B8;background:rgba(2,6,23,.3);font-size:9px;line-height:1.45;border:1px solid rgba(148,163,184,.1)}
   </style>
 </head>
 <body>
@@ -2877,9 +2883,7 @@
       const dateNotes = allNotes.filter(n => n.dateKey === dateKey);
 
       const titleEl = document.getElementById("notes-date-title");
-      if (titleEl) {
-        titleEl.textContent = `${bDate.bDay} ${bDate.bMonthName} / ${bDate.gDay} ${ENG_MONTH_NAMES[bDate.gMonth - 1]} (${bDate.bodoWeekday}) - Notes`;
-      }
+      if (titleEl) titleEl.textContent = "📝 MY DATE NOTES & REMINDERS";
 
       const listEl = document.getElementById("notes-items-list");
       if (!listEl) return;
@@ -2935,12 +2939,15 @@
       list.innerHTML = notes.map(note => {
         const isToday = note.dateKey === todayKey;
         const dateParts = String(note.dateKey || "").split("-");
-        const dateLabel = dateParts.length === 3 ? `${dateParts[2]} ${ENG_MONTH_NAMES[Number(dateParts[1]) - 1] || ""} ${dateParts[0]}` : "Saved date";
-        return `<button class="sidebar-note-entry" onclick="openSidebarNote('${escapeHtml(note.dateKey)}')">
-          <span class="sidebar-note-entry-title">${isToday ? "📍 " : "🗓️ "}${escapeHtml(note.title || "Note")}</span>
-          <span class="sidebar-note-entry-meta"><span>${isToday ? "TODAY" : dateLabel}</span><span>${note.isCompleted ? "✓ Done" : "○ Pending"}</span></span>
-        </button>`;
-      }).join("");
+        const dateLabel = dateParts.length === 3 ? dateParts[2] + " " + (ENG_MONTH_NAMES[Number(dateParts[1]) - 1] || "") + " " + dateParts[0] : "Saved date";
+        return '<div class="sidebar-note-row">' +
+          '<button class="sidebar-note-open" onclick="openSidebarNote(\'' + escapeHtml(note.dateKey) + '\')" aria-label="Open saved note">' +
+            '<span class="sidebar-note-entry-title">' + (isToday ? "📍 " : "🗓️ ") + escapeHtml(note.title || "Note") + '</span>' +
+            '<span class="sidebar-note-entry-meta"><span>' + (isToday ? "TODAY" : dateLabel) + '</span><span>' + (note.isCompleted ? "✓ Done" : "○ Pending") + '</span></span>' +
+          '</button>' +
+          '<button class="sidebar-note-delete" onclick="deleteNote(\'' + escapeHtml(note.id) + '\')" title="Delete this note" aria-label="Delete this note">🗑</button>' +
+        '</div>';
+      }).join("") + '<div class="sidebar-note-expiry">⏳ Notes are automatically removed after their selected date ends.</div>';
     }
 
     function openSidebarNote(dateKey) {
@@ -3127,32 +3134,45 @@
       }
     }
 
-    // Lifetime midnight auto-rollover: refresh the live calendar when the local date changes.
+    // Remove notes whose selected date has ended (local device date).
+    function pruneExpiredNotes() {
+      const todayKey = getDateKey(getTodayDate());
+      const notes = getUserNotes();
+      const activeNotes = notes.filter(note => String(note.dateKey || "") >= todayKey);
+      if (activeNotes.length !== notes.length) saveUserNotes(activeNotes);
+      return activeNotes.length !== notes.length;
+    }
+
+    // Keep date panels and reminders synchronized after midnight or browser resume.
     let lastLiveDateKey = "";
+    function handleCalendarDateRollover() {
+      const now = getTodayDate();
+      const key = getDateKey(now);
+      if (!lastLiveDateKey) { lastLiveDateKey = key; pruneExpiredNotes(); return; }
+      if (key !== lastLiveDateKey) {
+        lastLiveDateKey = key;
+        pruneExpiredNotes();
+        selectedDate = now;
+        displayedYear = now.getFullYear();
+        displayedMonth = now.getMonth() + 1;
+        resetToToday();
+        renderNews();
+        checkTodayNotesAlert();
+        fetchSupabaseAnnouncements();
+      }
+    }
+
     function startMidnightAutoRollover() {
-      const tick = () => {
-        const now = getTodayDate();
-        const key = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
-        if (!lastLiveDateKey) {
-          lastLiveDateKey = key;
-          return;
-        }
-        if (key !== lastLiveDateKey) {
-          lastLiveDateKey = key;
-          selectedDate = now;
-          displayedYear = now.getFullYear();
-          displayedMonth = now.getMonth() + 1;
-          resetToToday();
-          renderNews();
-          fetchSupabaseAnnouncements();
-        }
-      };
-      tick();
-      setInterval(tick, 30000);
+      handleCalendarDateRollover();
+      setInterval(handleCalendarDateRollover, 15000);
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) handleCalendarDateRollover(); });
+      window.addEventListener("focus", handleCalendarDateRollover);
+      window.addEventListener("pageshow", handleCalendarDateRollover);
     }
 
     // Fast first paint: initialize the calendar as soon as the DOM is ready.
     function initializeCalendarApp() {
+      pruneExpiredNotes();
       resetToToday();
       renderNews();
       checkTodayNotesAlert();
