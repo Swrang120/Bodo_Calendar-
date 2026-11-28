@@ -2011,6 +2011,7 @@
         </div>
       </div>
       <div class="header-actions">
+        <button id="bodo-header-google-btn" type="button" onclick="signInToBodoCalendar()" title="Sign in with Google" style="min-height:38px;padding:0 12px;border:1px solid rgba(129,140,248,.5);border-radius:11px;background:linear-gradient(135deg,rgba(99,102,241,.22),rgba(14,165,233,.16));color:#E0E7FF;font-size:11px;font-weight:900;white-space:nowrap;cursor:pointer;">Continue with Google</button>
         <button class="icon-btn btn-info" onclick="openModal('modal-info')" title="Month Details">ℹ</button>
         <button class="icon-btn btn-download" onclick="openModal('modal-download')" title="Download Android App">📥</button>
       </div>
@@ -2410,6 +2411,7 @@
       const signIn = document.getElementById("bodo-google-signin");
       const signOut = document.getElementById("bodo-google-signout");
       const sidebarEmail = document.getElementById("bodo-sidebar-user-email");
+      const headerButton = document.getElementById("bodo-header-google-btn");
       if (!status || !signIn || !signOut) return;
 
       if (user) {
@@ -2419,8 +2421,10 @@
         signIn.hidden = true;
         signOut.hidden = false;
         if (sidebarEmail) sidebarEmail.textContent = email || "Google account connected";
+        if (headerButton) { headerButton.textContent = "Google Connected ✓"; headerButton.disabled = true; headerButton.title = email || "Google account connected"; }
       } else {
         status.textContent = "Calendar access is free. Sign in is optional.";
+        if (headerButton) { headerButton.textContent = "Continue with Google"; headerButton.disabled = false; headerButton.title = "Sign in with Google"; }
         signIn.hidden = false;
         signOut.hidden = true;
         if (sidebarEmail) sidebarEmail.textContent = "Free • Sign in optional";
