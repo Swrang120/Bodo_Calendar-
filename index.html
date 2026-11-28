@@ -2881,6 +2881,7 @@
 
       const listEl = document.getElementById("notes-items-list");
       if (!listEl) return;
+      renderSidebarNotes();
 
       if (dateNotes.length === 0) {
         listEl.innerHTML = `
