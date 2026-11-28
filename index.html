@@ -1892,14 +1892,14 @@
     .bodo-auth-divider:before,.bodo-auth-divider:after{content:"";height:1px;flex:1;background:rgba(148,163,184,.2)}
     .bodo-auth-status{min-height:19px;margin-top:14px;color:#C7D2FE;font-size:11px;line-height:1.55;text-align:center;overflow-wrap:anywhere}
     .bodo-auth-footnote{margin-top:12px;color:#8796AE;font-size:10px;line-height:1.5;text-align:center}
-    .bodo-auth-toast{position:fixed;z-index:2147483647;top:50%;left:50%;transform:translate(-50%,-42%) scale(.96);width:min(calc(100% - 32px),380px);min-height:76px;display:flex;align-items:center;gap:14px;padding:20px 22px;border-radius:18px;background:#10251B;border:1.5px solid #22C55E;color:#F0FDF4;box-shadow:0 0 0 100vmax rgba(2,6,23,.58),0 18px 55px rgba(0,0,0,.48);font-size:15px;font-weight:850;line-height:1.45;opacity:0;visibility:hidden;transition:opacity .22s,transform .22s,visibility .22s;pointer-events:none}.bodo-auth-toast.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1)}.bodo-auth-toast.error{background:#301719;border-color:#EF4444;color:#FEF2F2}.bodo-auth-toast-icon{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:#16A34A;color:#fff;font-size:20px;font-weight:900}.bodo-auth-toast.error .bodo-auth-toast-icon{background:#DC2626}.bodo-google-button svg.bodo-google-mark{width:30px;height:30px;min-width:30px;display:block;visibility:visible;opacity:1;flex:0 0 30px;overflow:visible}.bodo-google-button{background:#fff!important;color:#3C4043!important;border:1px solid #DADCE0!important}
+    .bodo-auth-toast{position:fixed;z-index:2147483647;top:50%;left:50%;transform:translate(-50%,-42%) scale(.96);width:min(calc(100% - 32px),390px);min-height:82px;display:flex;align-items:center;gap:12px;padding:18px 16px;border-radius:18px;background:#10251B;border:1.5px solid #22C55E;color:#F0FDF4;box-shadow:0 0 0 100vmax rgba(2,6,23,.58),0 18px 55px rgba(0,0,0,.48);font-size:14px;font-weight:850;line-height:1.45;opacity:0;visibility:hidden;transition:opacity .22s,transform .22s,visibility .22s;pointer-events:none}.bodo-auth-toast.show{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1);pointer-events:auto}.bodo-auth-toast.error{background:#301719;border-color:#EF4444;color:#FEF2F2}.bodo-auth-toast-icon{width:32px;height:32px;flex:0 0 32px;border-radius:50%;display:grid;place-items:center;background:#16A34A;color:#fff;font-size:20px;font-weight:900}.bodo-auth-toast.error .bodo-auth-toast-icon{background:#DC2626}.bodo-auth-toast-text{flex:1;min-width:0}.bodo-auth-toast-actions{display:flex;align-items:center;gap:7px;flex:0 0 auto}.bodo-auth-toast-ok{min-width:54px;min-height:38px;padding:0 12px;border:0;border-radius:9px;background:#16A34A;color:#fff;font-size:13px;font-weight:900;cursor:pointer}.bodo-auth-toast.error .bodo-auth-toast-ok{background:#DC2626}.bodo-auth-toast-close{width:34px;height:38px;border:1px solid currentColor;border-radius:9px;background:transparent;color:inherit;font-size:23px;line-height:1;cursor:pointer}.bodo-google-button{background:#fff!important;color:#3C4043!important;border:1px solid #DADCE0!important}.bodo-google-g{width:31px;height:31px;min-width:31px;flex:0 0 31px;display:inline-flex;align-items:center;justify-content:center;font-family:Arial,Helvetica,sans-serif;font-size:31px;font-weight:900;line-height:1;background:conic-gradient(from -45deg,#4285F4 0deg 90deg,#34A853 90deg 180deg,#FBBC05 180deg 260deg,#EA4335 260deg 360deg);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:none}.bodo-google-button{gap:12px!important}
     @media(max-width:380px){.bodo-auth-gate{padding:12px}.bodo-auth-card{padding:19px;border-radius:20px}.bodo-auth-brand img{width:56px;height:56px;flex-basis:56px}}
     @media(max-height:650px){.bodo-auth-gate{align-items:flex-start}.bodo-auth-card{margin:auto 0}}
   </style>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-  <div id="bodo-auth-toast" class="bodo-auth-toast" role="alert" aria-live="assertive"><span class="bodo-auth-toast-icon">✓</span><span id="bodo-auth-toast-text"></span></div>
+  <div id="bodo-auth-toast" class="bodo-auth-toast" role="alert" aria-live="assertive"><span class="bodo-auth-toast-icon">✓</span><span id="bodo-auth-toast-text" class="bodo-auth-toast-text"></span><div class="bodo-auth-toast-actions"><button type="button" class="bodo-auth-toast-ok" onclick="closeBodoAuthToast()">OK</button><button type="button" class="bodo-auth-toast-close" aria-label="Close notification" onclick="closeBodoAuthToast()">×</button></div></div>
   <section id="bodo-login-gate" class="bodo-auth-gate" role="dialog" aria-modal="true" aria-labelledby="bodo-login-title">
     <div class="bodo-auth-card">
       <div class="bodo-auth-brand">
@@ -1924,7 +1924,7 @@
       </form>
       <div class="bodo-auth-divider"><span>OR CONTINUE WITH</span></div>
       <button id="bodo-login-gate-button" class="bodo-google-button" type="button" onclick="signInToBodoCalendar()">
-        <svg class="bodo-google-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.9 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12z"/></svg><span>Continue with Google</span>
+        <span class="bodo-google-g" aria-hidden="true">G</span><span>Continue with Google</span>
       </button>
       <div id="bodo-login-gate-status" class="bodo-auth-status" role="status" aria-live="polite">Checking secure sign-in…</div>
       <p class="bodo-auth-footnote">Your account works with the email and password you create. Google sign-in is optional.</p>
@@ -2536,6 +2536,11 @@
     }
 
     let bodoAuthToastTimer = null;
+    function closeBodoAuthToast() {
+      const toast = document.getElementById("bodo-auth-toast");
+      if (toast) toast.classList.remove("show");
+      clearTimeout(bodoAuthToastTimer);
+    }
     function showBodoAuthToast(message, type = "success") {
       const toast = document.getElementById("bodo-auth-toast");
       const label = document.getElementById("bodo-auth-toast-text");
@@ -2544,13 +2549,13 @@
       toast.classList.toggle("error", type === "error");
       const icon = toast.querySelector(".bodo-auth-toast-icon");
       if (icon) icon.textContent = type === "error" ? "!" : "✓";
-      toast.classList.add("show");
       clearTimeout(bodoAuthToastTimer);
       toast.classList.remove("show");
       void toast.offsetWidth;
       toast.classList.add("show");
-      bodoAuthToastTimer = setTimeout(() => toast.classList.remove("show"), 4200);
+      bodoAuthToastTimer = setTimeout(closeBodoAuthToast, 7000);
     }
+    window.closeBodoAuthToast = closeBodoAuthToast;
 
     function setBodoAuthMode(mode) {
       const signup = mode === "signup";
@@ -2717,7 +2722,7 @@
         if (!client) throw new Error("Authentication client is unavailable.");
         const { error } = await client.auth.signInWithOAuth({
           provider: "google",
-          options: { redirectTo: BODO_AUTH_REDIRECT_URL, queryParams: { access_type: "offline", prompt: "select_account" } }
+          options: { redirectTo: BODO_AUTH_REDIRECT_URL, queryParams: { access_type: "offline", prompt: "select_account", include_granted_scopes: "true" } }
         });
         if (error) throw error;
       } catch (error) {
