@@ -2145,7 +2145,7 @@
       9: 16,  // Sep 16 -> Aasin 1
       10: 16, // Oct 16 -> Kati 1
       11: 17, // Nov 17 -> Aghon 1
-      12: 16  // Dec 16 -> Push 1
+      12: 17  // Dec 17 -> Push 1 (Aghon runs through Dec 16)
     };
 
     const BODO_MONTHS = [
@@ -2569,11 +2569,13 @@
       displayedYear = selectedDate.getFullYear();
       displayedMonth = selectedDate.getMonth() + 1;
 
+      // All dashboard panels must derive from this exact same local date.
       renderHeroAndForecast();
       renderCalendar();
       updateDetectionCard(selectedDate);
       updateDailyBulletin();
       renderNotesForSelectedDate();
+      renderSidebarNotes();
     }
 
     function updateDailyBulletin() {
