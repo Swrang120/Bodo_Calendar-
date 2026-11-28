@@ -1531,11 +1531,11 @@
   <!-- SIDEBAR DRAWER (Matches User Screenshot Exactly) -->
   <aside class="sidebar-drawer" id="app-sidebar">
     <div class="sidebar-header">
-      <div class="sidebar-user-card" onclick="openModal('modal-auth'); closeSidebar();" title="Account Details">
-        <div class="sidebar-avatar" id="sidebar-avatar">👤</div>
+      <div class="sidebar-user-card" style="cursor:default;" title="Free calendar access">
+        <div class="sidebar-avatar">📅</div>
         <div class="sidebar-user-info">
-          <div class="sidebar-user-name" id="sidebar-user-name">Bodoland Sangha</div>
-          <div class="sidebar-user-email" id="sidebar-user-email">Tap to Login / Register</div>
+          <div class="sidebar-user-name">Bodo Calendar</div>
+          <div class="sidebar-user-email">Free • No account required</div>
         </div>
       </div>
       <button class="sidebar-close-btn" onclick="closeSidebar()" title="Close Sidebar">✕</button>
@@ -1550,35 +1550,6 @@
         <div class="sidebar-menu-item" onclick="goToSection('date-notes-card')"><div class="menu-item-left"><span class="menu-icon">📝</span><span class="menu-text">Date Notes & Reminders</span></div><span class="menu-arrow">›</span></div>
         <div class="sidebar-menu-item" onclick="goToSection('calendar-main')"><div class="menu-item-left"><span class="menu-icon">🗓️</span><span class="menu-text">Monthly Calendar</span></div><span class="menu-arrow">›</span></div>
         <div class="sidebar-menu-item" onclick="goToSection('news-section')"><div class="menu-item-left"><span class="menu-icon">📡</span><span class="menu-text">Cultural News</span></div><span class="menu-arrow">›</span></div>
-      </div>
-
-      <!-- LIVE ANALYTICS COUNTER (Requested: Downloads, Active users, Total Views) -->
-      <div class="sidebar-stats-card">
-        <div class="stats-header-row">
-          <div class="stats-header-title">
-            <span>📊</span> LIVE TRAFFIC & METRICS
-          </div>
-          <div class="stats-live-badge">
-            <span class="stats-live-dot"></span> LIVE
-          </div>
-        </div>
-        <div class="stats-grid">
-          <div class="stats-item">
-            <div class="stats-item-icon">📥</div>
-            <div class="stats-item-val highlight" id="stats-download-count">1,842</div>
-            <div class="stats-item-lbl">App Downloads</div>
-          </div>
-          <div class="stats-item">
-            <div class="stats-item-icon">🟢</div>
-            <div class="stats-item-val active-pulse" id="stats-online-count">48</div>
-            <div class="stats-item-lbl">Live Online</div>
-          </div>
-          <div class="stats-item full-width">
-            <div class="stats-item-icon">👁️</div>
-            <div class="stats-item-val" id="stats-view-count">28,930</div>
-            <div class="stats-item-lbl">Total Website & App Views</div>
-          </div>
-        </div>
       </div>
 
       <!-- HELP & SUPPORT SECTION (Matches screenshot) -->
@@ -1647,12 +1618,6 @@
         </div>
       </div>
 
-      <!-- ACCOUNT ACTIONS (Matches screenshot) -->
-      <div class="sidebar-actions-section">
-        <button class="sidebar-logout-btn" id="sidebar-logout-btn" onclick="handleSidebarLogout()">Log Out</button>
-        <button class="sidebar-delete-btn" onclick="handleDeleteAccount()">Delete Account</button>
-      </div>
-
       <div class="sidebar-footer-info">
         <div>Bodo Calendar 2026 • Support: <strong>sboro3235@gmail.com</strong></div>
         <div style="margin-top: 5px; font-size: 11px; color: #94A3B8;">
@@ -1679,15 +1644,8 @@
         </div>
       </div>
       <div class="header-actions">
-        <div id="user-chip-container" style="display: none;">
-          <div class="user-pill" onclick="openModal('modal-auth')">
-            <span>👤</span> <span id="user-chip-name">Member</span>
-          </div>
-        </div>
-        <button class="icon-btn btn-user" id="user-login-btn" onclick="openModal('modal-auth')" title="Login / Register">👤</button>
         <button class="icon-btn btn-info" onclick="openModal('modal-info')" title="Month Details">ℹ</button>
         <button class="icon-btn btn-download" onclick="openModal('modal-download')" title="Download Android App">📥</button>
-        <button class="icon-btn btn-admin" onclick="openModal('modal-admin')" title="Admin Broadcast">⚙</button>
       </div>
     </header>
 
@@ -1891,33 +1849,6 @@
 
   </div>
 
-  <!-- User Login & Account Modal (Saved locally in system) -->
-  <div class="modal-overlay" id="modal-auth">
-    <div class="modal-box">
-      <div class="modal-title">
-        <span id="auth-title">Account / Login</span>
-        <button class="modal-close" onclick="closeModal('modal-auth')">✕</button>
-      </div>
-      <div id="auth-logged-in-view" style="display: none;">
-        <div style="background: var(--aronai-navy); border-radius: 10px; padding: 14px; text-align: center; margin-bottom: 12px; border: 1px solid var(--aronai-gold);">
-          <div style="font-size: 32px; margin-bottom: 6px;">👤</div>
-          <div style="font-size: 15px; font-weight: 800; color: var(--aronai-gold);" id="user-display-email">user@gmail.com</div>
-          <div style="font-size: 11px; color: var(--aronai-warm-white); margin-top: 4px;">Bodoland Calendar Sangha Member (Active)</div>
-          <div style="font-size: 10px; color: var(--text-muted); margin-top: 4px;">Data safely stored locally in this system.</div>
-        </div>
-        <button class="modal-btn-danger" onclick="logoutUser()">🚪 Logout</button>
-      </div>
-      <div id="auth-form-view">
-        <div style="font-size: 12px; color: #CBD5E1; margin-bottom: 12px;">
-          Apna Gmail aur Password daliye. Account turant ban jayega aur is system mein save rahega:
-        </div>
-        <input type="email" class="modal-input" id="auth-email" placeholder="example@gmail.com">
-        <input type="password" class="modal-input" id="auth-pass" placeholder="Password (Kam se kam 4 akshar)">
-        <button class="modal-btn-submit" onclick="loginOrRegisterUser()">🔑 Login / Account Banayein</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Info Modal -->
   <div class="modal-overlay" id="modal-info">
     <div class="modal-box">
@@ -1959,28 +1890,11 @@
         ✅ <strong>Features:</strong> 12:00 AM Midnight Auto-rollover, Puja & Holiday Detector, Daily Morning Audio Alert, Bagurumba Theme.
       </div>
     <!-- APK Download tracking attribute -->
-      <a href="app-debug.apk" download="BodoCalendar.apk" style="text-decoration: none;" onclick="trackAppDownload()">
+      <a href="app-debug.apk" download="BodoCalendar.apk" style="text-decoration: none;">
         <button class="modal-btn-submit" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
           <span>📲</span> <strong>Download & Install Android APK (Direct)</strong>
         </button>
       </a>
-    </div>
-  </div>
-
-  <!-- Admin Modal -->
-  <div class="modal-overlay" id="modal-admin">
-    <div class="modal-box">
-      <div class="modal-title">
-        <span>Admin Broadcast Panel</span>
-        <button class="modal-close" onclick="closeModal('modal-admin')">✕</button>
-      </div>
-      <div style="font-size: 12px; color: #CBD5E1; margin-bottom: 12px;">
-        Broadcast live cultural research or festival announcement across the website and Android apps:
-      </div>
-      <input type="text" class="modal-input" id="admin-title" placeholder="Event / News Title (English)">
-      <input type="text" class="modal-input" id="admin-bodo-title" placeholder="Bodo Title (e.g. Bodo Harimu Khobor)">
-      <textarea class="modal-input" id="admin-desc" rows="3" placeholder="Message / Cultural description..."></textarea>
-      <button class="modal-btn-submit" onclick="publishAdminAnnouncement()">🚀 Publish Live to Website & Apps</button>
     </div>
   </div>
 
@@ -2050,7 +1964,7 @@
         <button class="modal-close" onclick="closeModal('modal-privacy')">✕</button>
       </div>
       <div style="font-size: 12px; color: #CBD5E1; line-height: 1.5; max-height: 55vh; overflow-y: auto; padding-right: 4px;">
-        <p><strong>1. Local Account Security:</strong> Bodo San Calendar stores your account information locally on your device memory. We do not sell or track personal data.</p>
+        <p><strong>1. Free Access:</strong> Bodo San Calendar is free to use. No account, login, registration, or password is required.</p>
         <p style="margin-top: 8px;"><strong>2. Direct Communication:</strong> Feedback and issues submitted through the app are delivered directly to the designated support mailbox: <strong>sboro3235@gmail.com</strong>.</p>
         <p style="margin-top: 8px;"><strong>3. Device Safety:</strong> The application does not require any dangerous runtime permissions.</p>
       </div>
@@ -2234,96 +2148,7 @@
     let displayedMonth = getTodayDate().getMonth() + 1; // 1-indexed
     let selectedDate = getTodayDate(); // Dynamic today (e.g. Sep 22, 2026)
 
-    // User Account System (Saved purely in local browser memory)
-    let currentUser = null;
-
-    function initUserAuth() {
-      const stored = localStorage.getItem("bodo_calendar_user");
-      if (stored) {
-        try {
-          currentUser = JSON.parse(stored);
-          updateUserUI();
-        } catch (e) {
-          console.log("Auth parse error:", e);
-        }
-      }
-    }
-
-    function updateUserUI() {
-      const chipContainer = document.getElementById("user-chip-container");
-      const loginBtn = document.getElementById("user-login-btn");
-      const chipName = document.getElementById("user-chip-name");
-      const loggedInView = document.getElementById("auth-logged-in-view");
-      const formView = document.getElementById("auth-form-view");
-      const displayEmail = document.getElementById("user-display-email");
-      const authTitle = document.getElementById("auth-title");
-
-      // Sidebar elements
-      const sbAvatar = document.getElementById("sidebar-avatar");
-      const sbName = document.getElementById("sidebar-user-name");
-      const sbEmail = document.getElementById("sidebar-user-email");
-      const sbLogout = document.getElementById("sidebar-logout-btn");
-
-      if (currentUser && currentUser.email) {
-        chipContainer.style.display = "block";
-        loginBtn.style.display = "none";
-        const shortName = currentUser.email.split("@")[0];
-        chipName.textContent = shortName;
-        loggedInView.style.display = "block";
-        formView.style.display = "none";
-        displayEmail.textContent = currentUser.email;
-        authTitle.textContent = "My Account (" + shortName + ")";
-
-        if (sbAvatar) sbAvatar.textContent = shortName.charAt(0).toUpperCase();
-        if (sbName) sbName.textContent = shortName;
-        if (sbEmail) sbEmail.textContent = currentUser.email;
-        if (sbLogout) sbLogout.textContent = "Log Out (" + shortName + ")";
-      } else {
-        chipContainer.style.display = "none";
-        loginBtn.style.display = "flex";
-        loggedInView.style.display = "none";
-        formView.style.display = "block";
-        authTitle.textContent = "Account / Login";
-
-        if (sbAvatar) sbAvatar.textContent = "👤";
-        if (sbName) sbName.textContent = "Bodoland Sangha";
-        if (sbEmail) sbEmail.textContent = "Tap to Login / Register";
-        if (sbLogout) sbLogout.textContent = "Log In / Register";
-      }
-    }
-
-    function loginOrRegisterUser() {
-      const email = document.getElementById("auth-email").value.trim();
-      const pass = document.getElementById("auth-pass").value.trim();
-
-      if (!email || !email.includes("@")) {
-        alert("Kripya ek valid Gmail ID daliye!");
-        return;
-      }
-      if (!pass || pass.length < 4) {
-        alert("Password kam se kam 4 akshar ka hona chahiye!");
-        return;
-      }
-
-      currentUser = {
-        email: email,
-        loginDate: new Date().toISOString()
-      };
-      localStorage.setItem("bodo_calendar_user", JSON.stringify(currentUser));
-      updateUserUI();
-      closeModal("modal-auth");
-      alert("✅ Swagat hai! Aapka account ban gaya aur system me save ho gaya: " + email);
-    }
-
-    function logoutUser() {
-      localStorage.removeItem("bodo_calendar_user");
-      currentUser = null;
-      updateUserUI();
-      closeModal("modal-auth");
-      alert("Aap successfully logout ho gaye hain.");
-    }
-
-    // Sidebar Drawer Functions (Exact Match to User Screenshot)
+    // Sidebar Drawer Functions (Free access; no account required)
     function openSidebar() {
       document.getElementById('sidebar-overlay').classList.add('active');
       document.getElementById('app-sidebar').classList.add('active');
@@ -2340,29 +2165,6 @@
       if (target) window.setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
     }
 
-    function handleSidebarLogout() {
-      closeSidebar();
-      if (currentUser) {
-        logoutUser();
-      } else {
-        openModal('modal-auth');
-      }
-    }
-
-    function handleDeleteAccount() {
-      closeSidebar();
-      if (!currentUser) {
-        alert("Aapka koi account abhi logged in nahi hai.");
-        return;
-      }
-      if (confirm("Kya aap sach mein apna account delete karna chahte hain? Isse aapka local data reset ho jayega.")) {
-        localStorage.removeItem("bodo_calendar_user");
-        currentUser = null;
-        updateUserUI();
-        alert("Aapka account delete aur reset kar diya gaya hai.");
-      }
-    }
-
     // Support & Feedback Modal Controls (Direct to sboro3235@gmail.com)
     let currentFeedbackCategory = "Chat";
 
@@ -2374,12 +2176,6 @@
       const msgEl = document.getElementById('fb-message');
       const statusDiv = document.getElementById('fb-status-msg');
       statusDiv.style.display = 'none';
-
-      // Pre-fill user data if logged in
-      if (currentUser && currentUser.email) {
-        document.getElementById('fb-email').value = currentUser.email;
-        document.getElementById('fb-name').value = currentUser.email.split('@')[0];
-      }
 
       if (category === 'chat') {
         titleEl.textContent = "💬 Chat with Us / Sandesh Bhejein";
@@ -3121,57 +2917,6 @@
       document.getElementById(id).classList.remove('active');
     }
 
-    async function publishAdminAnnouncement() {
-      const title = document.getElementById('admin-title').value.trim();
-      const bodoTitle = document.getElementById('admin-bodo-title').value.trim();
-      const desc = document.getElementById('admin-desc').value.trim();
-
-      if (!title || !desc) {
-        alert("Title aur description zaroor bharein!");
-        return;
-      }
-
-      const newItem = {
-        id: "admin_" + Date.now(),
-        title: title,
-        bodoTitle: bodoTitle || title,
-        category: "Admin",
-        description: desc,
-        dateLabel: "Live Post",
-        fullDate: "Today (Admin)"
-      };
-
-      newsItems.unshift(newItem);
-      renderNews();
-
-      try {
-        await fetch(`${SUPABASE_URL}/rest/v1/announcements`, {
-          method: 'POST',
-          headers: {
-            'apikey': SUPABASE_KEY,
-            'Authorization': `Bearer ${SUPABASE_KEY}`,
-            'Content-Type': 'application/json',
-            'Prefer': 'return=minimal'
-          },
-          body: JSON.stringify({
-            title: title,
-            bodo_title: bodoTitle || title,
-            content: desc,
-            category: "Admin",
-            created_at: new Date().toISOString()
-          })
-        });
-      } catch (err) {
-        console.log("Supabase locally cached:", err);
-      }
-
-      document.getElementById('admin-title').value = '';
-      document.getElementById('admin-bodo-title').value = '';
-      document.getElementById('admin-desc').value = '';
-      closeModal('modal-admin');
-      alert("✅ Broadcast live publish ho gaya!");
-    }
-
     async function fetchSupabaseAnnouncements() {
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/announcements?select=*&order=created_at.desc&limit=5`, {
@@ -3202,81 +2947,6 @@
       }
     }
 
-    // LIVE ANALYTICS ENGINE (App Downloads, Live Users, Total Views)
-    const BASE_DOWNLOADS = 1842;
-    const BASE_VIEWS = 28930;
-
-    function initLiveMetrics() {
-      // 1. Total Views Tracker
-      let storedViews = parseInt(localStorage.getItem('bodo_metric_views') || "0");
-      if (!storedViews || storedViews < BASE_VIEWS) {
-        storedViews = BASE_VIEWS + Math.floor(Math.random() * 85);
-      }
-      storedViews += 1; // Count current view
-      localStorage.setItem('bodo_metric_views', storedViews);
-
-      // 2. Download Counter
-      let storedDownloads = parseInt(localStorage.getItem('bodo_metric_downloads') || "0");
-      if (!storedDownloads || storedDownloads < BASE_DOWNLOADS) {
-        storedDownloads = BASE_DOWNLOADS + Math.floor(Math.random() * 12);
-      }
-      localStorage.setItem('bodo_metric_downloads', storedDownloads);
-
-      // 3. Render initial numbers
-      updateStatsDisplay(storedDownloads, storedViews);
-
-      // 4. Simulated Real-Time Fluctuations (Live users online & occasional view bump)
-      simulateLiveTraffic(storedDownloads, storedViews);
-    }
-
-    function updateStatsDisplay(downloads, views, onlineCount) {
-      const elDown = document.getElementById('stats-download-count');
-      const elViews = document.getElementById('stats-view-count');
-      const elOnline = document.getElementById('stats-online-count');
-
-      if (elDown) elDown.innerText = Number(downloads).toLocaleString();
-      if (elViews) elViews.innerText = Number(views).toLocaleString();
-      if (elOnline && onlineCount !== undefined) {
-        elOnline.innerText = onlineCount;
-      }
-    }
-
-    function trackAppDownload() {
-      let storedDownloads = parseInt(localStorage.getItem('bodo_metric_downloads') || BASE_DOWNLOADS.toString());
-      storedDownloads += 1;
-      localStorage.setItem('bodo_metric_downloads', storedDownloads);
-      const elDown = document.getElementById('stats-download-count');
-      if (elDown) {
-        elDown.innerText = Number(storedDownloads).toLocaleString();
-        elDown.style.transform = "scale(1.2)";
-        setTimeout(() => elDown.style.transform = "scale(1)", 300);
-      }
-    }
-
-    function simulateLiveTraffic(initialDownloads, initialViews) {
-      let currentViews = initialViews;
-      let currentDownloads = initialDownloads;
-
-      // Realistic active users range between 32 and 68 based on time of day
-      function refreshOnlineUsers() {
-        const base = 42;
-        const jitter = Math.floor(Math.random() * 19) - 8; // -8 to +10
-        const activeUsers = Math.max(25, base + jitter);
-        
-        // Occasionally increment page views
-        if (Math.random() > 0.45) {
-          currentViews += Math.floor(Math.random() * 3) + 1;
-          localStorage.setItem('bodo_metric_views', currentViews);
-        }
-
-        updateStatsDisplay(currentDownloads, currentViews, activeUsers);
-      }
-
-      refreshOnlineUsers();
-      // Update online count every 4.5 seconds for true dynamic feeling
-      setInterval(refreshOnlineUsers, 4500);
-    }
-
     // Lifetime midnight auto-rollover: refresh the live calendar when the local date changes.
     let lastLiveDateKey = "";
     function startMidnightAutoRollover() {
@@ -3303,8 +2973,6 @@
 
     // Fast first paint: initialize the calendar as soon as the DOM is ready.
     function initializeCalendarApp() {
-      initUserAuth();
-      initLiveMetrics();
       resetToToday();
       renderNews();
       checkTodayNotesAlert();
