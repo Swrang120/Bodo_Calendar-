@@ -2400,34 +2400,108 @@
 
   <!-- Legal: Privacy Policy Modal -->
   <div class="modal-overlay" id="modal-privacy">
-    <div class="modal-box">
+    <div class="modal-box" style="width:min(94vw,720px);">
       <div class="modal-title">
         <span>🛡️ Privacy Policy</span>
-        <button class="modal-close" onclick="closeModal('modal-privacy')">✕</button>
+        <button class="modal-close" onclick="closeModal('modal-privacy')" aria-label="Close Privacy Policy">✕</button>
       </div>
-      <div style="font-size: 12px; color: #CBD5E1; line-height: 1.5; max-height: 55vh; overflow-y: auto; padding-right: 4px;">
-        <p><strong>1. Account Access:</strong> A Google account sign-in is required before the Bodo San Calendar and its calendar data can be viewed. The calendar remains free to use after sign-in.</p>
-        <p style="margin-top: 8px;"><strong>2. Google Sign-In:</strong> Google account identity details such as your name, email address, and profile image may be received through the authentication provider to create your signed-in session. Signing out locks the calendar on this device.</p>
-        <p style="margin-top: 8px;"><strong>3. Direct Communication:</strong> Feedback and issues submitted through the app are delivered directly to the designated support mailbox: <strong>sboro3235@gmail.com</strong>.</p>
-        <p style="margin-top: 8px;"><strong>4. Device Safety:</strong> The application does not require any dangerous runtime permissions.</p>
+      <div style="font-size:12px;color:#CBD5E1;line-height:1.7;max-height:65vh;overflow-y:auto;padding:2px 8px 8px 2px;">
+        <p><strong>Last updated:</strong> 29 November 2026</p>
+        <p>This Privacy Policy explains how Bodo Calendar (the “Service”) handles information when you use the website or Android application. The Service provides a Bodo traditional solar calendar, cultural information, announcements, personal date notes and reminders.</p>
+
+        <p style="margin-top:12px;"><strong>1. Information you provide</strong><br>
+        When you create an account using email/password or Google sign-in, the authentication provider may process your email address, account name, profile image (if available), authentication identifiers and sign-in/session information. If you send feedback, you may provide your name, email address, category, subject and message. Please do not include passwords, financial details or other sensitive information in feedback.</p>
+
+        <p style="margin-top:12px;"><strong>2. Information stored on your device</strong><br>
+        Personal date notes and reminders are saved in your browser/device storage (localStorage) so they remain available on that device. These notes are not currently synced to a Bodo Calendar account or stored in the calendar announcements database. Anyone with access to your unlocked device or browser profile may be able to view them. You can delete individual notes in the app or clear the website's browser storage; clearing browser data may also remove other site preferences or sign-in state.</p>
+
+        <p style="margin-top:12px;"><strong>3. Authentication and account security</strong><br>
+        Sign-in is handled through Supabase Authentication, with Google sign-in provided through Google OAuth when selected. The authentication provider processes information needed to create and maintain your account and session. Bodo Calendar does not receive or store your Google password. Signing out ends the current app session on that device, but does not itself delete your account or data held by the authentication provider.</p>
+
+        <p style="margin-top:12px;"><strong>4. Announcements and service requests</strong><br>
+        The calendar may request public announcement content from a Supabase-hosted database. These requests can disclose ordinary technical information such as your IP address and browser/network details to the hosting and database providers. The app's feedback form sends the information you submit to FormSubmit for delivery to the support email address listed below. If automatic delivery is unavailable, the app may open your email application to let you send the message yourself.</p>
+
+        <p style="margin-top:12px;"><strong>5. Advertising and third-party services</strong><br>
+        The website may display advertisements supplied by Adsterra or its advertising partners. Those providers may use cookies, local storage, pixels or similar technologies and may collect device, browser, IP address, approximate region, ad-view or interaction information to deliver, measure or personalise advertising, subject to their own policies and settings. Google Fonts, Google sign-in, Supabase and FormSubmit are also third-party services. Their handling of information is governed by their respective privacy policies and terms. Bodo Calendar does not control their independent practices.</p>
+
+        <p style="margin-top:12px;"><strong>6. Why information is used</strong><br>
+        Information is used to authenticate users, maintain sign-in sessions, show calendar content and announcements, deliver feedback, respond to support requests, operate the Service, protect against misuse and support advertising where enabled.</p>
+
+        <p style="margin-top:12px;"><strong>7. Sharing and sale of information</strong><br>
+        Information is shared with the service providers described above only as needed for their functions, or when required by law or necessary to protect the Service and its users. Bodo Calendar does not offer user-submitted personal information for sale. Advertising partners may independently collect information through their advertising technologies as explained in Section 5.</p>
+
+        <p style="margin-top:12px;"><strong>8. Retention and deletion requests</strong><br>
+        Account and authentication information is retained by the authentication provider according to its systems and applicable settings. Feedback messages may remain in the recipient's email account and FormSubmit's systems. Notes remain in local browser storage until you delete them, they are removed by the app after their selected date has passed, or you clear that storage. To ask about account-related data or request assistance with deletion, email the support address below from the email associated with your account. Identity verification may be required; a request does not guarantee immediate deletion where retention is legally required.</p>
+
+        <p style="margin-top:12px;"><strong>9. Security</strong><br>
+        Reasonable technical measures are used in the app and its connected services, but no website, device, network or online storage system can be guaranteed completely secure. Keep your device and account credentials private, use a strong password and sign out on shared devices.</p>
+
+        <p style="margin-top:12px;"><strong>10. Children's privacy</strong><br>
+        The Service is not designed to knowingly collect more personal information from children than is needed to provide its features. If you are under 18, use the Service with the knowledge and permission of a parent or legal guardian. A parent or guardian who believes a child has provided personal information may contact us to request review.</p>
+
+        <p style="margin-top:12px;"><strong>11. External websites and changes</strong><br>
+        The Service may link to third-party websites or services. Their content and privacy practices are outside our control; review their policies before using them. This Policy may be updated when the Service or its providers change. The latest version will be shown here with its updated date.</p>
+
+        <p style="margin-top:12px;"><strong>12. Contact</strong><br>
+        Privacy questions or requests: <strong>sboro3235@gmail.com</strong><br>
+        Website: <strong>https://swrang120.github.io/Bodo_Calendar-/</strong></p>
       </div>
-      <button class="modal-btn-submit" onclick="closeModal('modal-privacy')" style="margin-top: 14px;">Theek Hai (Close)</button>
+      <button class="modal-btn-submit" onclick="closeModal('modal-privacy')" style="margin-top:14px;">Close Privacy Policy</button>
     </div>
   </div>
 
   <!-- Legal: Terms & Conditions Modal -->
   <div class="modal-overlay" id="modal-terms">
-    <div class="modal-box">
+    <div class="modal-box" style="width:min(94vw,720px);">
       <div class="modal-title">
-        <span>📄 Terms & Conditions</span>
-        <button class="modal-close" onclick="closeModal('modal-terms')">✕</button>
+        <span>📄 Terms &amp; Conditions</span>
+        <button class="modal-close" onclick="closeModal('modal-terms')" aria-label="Close Terms and Conditions">✕</button>
       </div>
-      <div style="font-size: 12px; color: #CBD5E1; line-height: 1.5; max-height: 55vh; overflow-y: auto; padding-right: 4px;">
-        <p><strong>1. Cultural Respect:</strong> Users agree to respect Bathou traditions and the cultural identity of Bodoland.</p>
-        <p style="margin-top: 8px;"><strong>2. Calendar Calculation:</strong> Dates are calculated per Assam Solar Calendar / Bodo San principles synchronized to Sankranti transitions.</p>
-        <p style="margin-top: 8px;"><strong>3. Contact:</strong> For inquiries and support, contact <strong>sboro3235@gmail.com</strong>.</p>
+      <div style="font-size:12px;color:#CBD5E1;line-height:1.7;max-height:65vh;overflow-y:auto;padding:2px 8px 8px 2px;">
+        <p><strong>Last updated:</strong> 29 November 2026</p>
+        <p>These Terms &amp; Conditions apply to your use of the Bodo Calendar website and Android application (“Service”). By accessing or using the Service, you agree to these Terms. If you do not agree, please stop using the Service.</p>
+
+        <p style="margin-top:12px;"><strong>1. Purpose of the Service</strong><br>
+        Bodo Calendar is an informational and cultural calendar project. It provides traditional Bodo calendar references, date calculations, cultural notes, announcements, personal notes and reminders. Access may require an account. Features may be changed, suspended or discontinued as the project develops.</p>
+
+        <p style="margin-top:12px;"><strong>2. Calendar accuracy and important dates</strong><br>
+        Calendar dates are calculated using the project's Assam solar-calendar reference and Bodo San principles, including Sankranti transitions. Calculations, festival references, public holidays, school closures and cultural information may contain errors, regional differences or updates. The Service is provided for general reference only and is not an official government, educational-board or religious authority. Always confirm important dates, observances, holidays and decisions with the relevant official authority or knowledgeable local source.</p>
+
+        <p style="margin-top:12px;"><strong>3. Respect for culture and community</strong><br>
+        Users must treat Bodo people, Bathou traditions, cultural practices, languages and other communities respectfully. Do not use the Service to publish or send abusive, discriminatory, threatening, unlawful or deliberately misleading material.</p>
+
+        <p style="margin-top:12px;"><strong>4. Accounts and access</strong><br>
+        You are responsible for providing accurate information, protecting your sign-in credentials and activity carried out through your account. Do not impersonate another person, share access in a way that compromises security, or attempt to access another user's account. We may restrict access where necessary to protect the Service, users or systems.</p>
+
+        <p style="margin-top:12px;"><strong>5. Personal notes and reminders</strong><br>
+        Notes and reminders are stored locally in your browser/device, not as a guaranteed cloud backup. You are responsible for keeping any important information elsewhere. Notes may be lost if you clear browser storage, change devices or uninstall/reset the browser. The app may automatically remove notes after their selected date has passed.</p>
+
+        <p style="margin-top:12px;"><strong>6. Acceptable use</strong><br>
+        You must not attempt to disrupt, overload, reverse engineer, probe or bypass the Service's security; introduce malware; scrape or misuse the Service; interfere with advertisements or third-party systems; or use the Service for unlawful purposes. Do not submit confidential or sensitive information through public or feedback features.</p>
+
+        <p style="margin-top:12px;"><strong>7. Intellectual property and permitted use</strong><br>
+        The Service's original design, software, branding and compiled content are protected by applicable intellectual-property laws. You may use the Service for personal, lawful and non-commercial reference. You may not copy, republish, sell or redistribute substantial parts of the Service or use its branding as your own without permission, except where applicable law allows. Cultural knowledge and community traditions are not claimed as the exclusive property of this project; sources and attributions should be respected.</p>
+
+        <p style="margin-top:12px;"><strong>8. Third-party services and advertisements</strong><br>
+        Sign-in, hosting, announcements, feedback delivery, fonts and advertising may rely on third-party providers such as Google, Supabase, FormSubmit and Adsterra. Their services are subject to their own terms and policies. We are not responsible for third-party websites, advertisements, products, availability or content. An advertisement does not mean that Bodo Calendar endorses the advertiser.</p>
+
+        <p style="margin-top:12px;"><strong>9. Availability and changes</strong><br>
+        We aim to keep the Service useful but do not guarantee uninterrupted access, error-free operation, compatibility with every device or permanent availability of any feature. Maintenance, provider outages, network conditions or security issues may cause temporary interruption. Features and these Terms may be updated; continued use after an update means you accept the revised Terms.</p>
+
+        <p style="margin-top:12px;"><strong>10. Disclaimer and limitation</strong><br>
+        The Service is provided “as is” and “as available” for general informational and cultural use. To the extent permitted by applicable law, the project makes no guarantee that calendar calculations, announcements or other content are complete, current or error-free, and is not responsible for decisions made solely on the basis of this information. Nothing in these Terms excludes liability that cannot legally be excluded.</p>
+
+        <p style="margin-top:12px;"><strong>11. Suspension or termination</strong><br>
+        Access may be suspended or restricted if these Terms are violated, the Service is at risk, or a legal requirement applies. You may stop using the Service and sign out at any time. Signing out does not automatically delete an account; contact support for account-related requests.</p>
+
+        <p style="margin-top:12px;"><strong>12. Applicable law</strong><br>
+        These Terms are intended to operate subject to the applicable laws of India. Any provision that is unenforceable under applicable law will be limited only to the extent necessary, and the remaining provisions will continue to apply.</p>
+
+        <p style="margin-top:12px;"><strong>13. Contact</strong><br>
+        Questions about these Terms: <strong>sboro3235@gmail.com</strong><br>
+        Website: <strong>https://swrang120.github.io/Bodo_Calendar-/</strong></p>
       </div>
-      <button class="modal-btn-submit" onclick="closeModal('modal-terms')" style="margin-top: 14px;">Theek Hai (Close)</button>
+      <button class="modal-btn-submit" onclick="closeModal('modal-terms')" style="margin-top:14px;">Close Terms &amp; Conditions</button>
     </div>
   </div>
 
