@@ -2271,14 +2271,7 @@
         <!-- Adsterra loads asynchronously after the calendar is usable. -->
         <div id="adsterra-loader-status" aria-live="polite" style="font-size:10px;color:#718096;">Advertisement</div>
 
-        <!-- Direct Link Card & Fallback (Guaranteed Clicks & Earning) -->
-        <div style="margin-top: 10px; width: 100%;">
-          <a href="https://ensueddenied.com/nxd0j2dj?key=0a4d0cbe1cdd4f8562eafeb9e8dbcbb2" target="_blank" rel="noopener noreferrer" class="ad-direct-card">
-            <div class="ad-slot-text">✨ Special Offers & Partner Stories</div>
-            <div class="ad-slot-subtext">Tap here to explore trending cultural news & rewards</div>
-            <span class="ad-cta-btn">Visit Sponsor ↗</span>
-          </a>
-        </div>
+        <!-- No direct-link redirect: show only the real ad unit here. -->
       </div>
     </div>
 
@@ -3908,7 +3901,6 @@
       startMidnightAutoRollover();
       window.setTimeout(() => {
         fetchSupabaseAnnouncements();
-        loadAdsterraBanner();
       }, 1200);
     }
 
@@ -3994,6 +3986,9 @@
       if (!host || host.dataset.loaded === 'true') return;
       host.dataset.loaded = 'true';
 
+      const status = document.getElementById('adsterra-loader-status');
+      if (status) status.textContent = 'Loading advertisement…';
+
       window.atOptions = {
         key: '0a4d0cbe1cdd4f8562eafeb9e8dbcbb2',
         format: 'iframe',
@@ -4002,20 +3997,40 @@
         params: {}
       };
 
+      // Ad loading is independent of sign-in. The ad network may still return no-fill.
+      const observer = new MutationObserver(() => {
+        if (host.querySelector('iframe')) {
+          if (status) status.textContent = '';
+          observer.disconnect();
+        }
+      });
+      observer.observe(host, { childList: true, subtree: true });
+
       const script = document.createElement('script');
       script.async = true;
       script.src = 'https://www.topcreativeformat.com/0a4d0cbe1cdd4f8562eafeb9e8dbcbb2/invoke.js';
       script.onerror = () => {
-        const status = document.getElementById('adsterra-loader-status');
-        if (status) status.textContent = 'Sponsored content unavailable';
+        observer.disconnect();
+        if (status) status.textContent = 'Advertisement could not load. Please try again later.';
       };
       host.insertBefore(script, host.firstChild);
+
+      window.setTimeout(() => {
+        if (!host.querySelector('iframe') && status && status.textContent === 'Loading advertisement…') {
+          status.textContent = 'No advertisement is available right now.';
+        }
+        observer.disconnect();
+      }, 20000);
     }
 
     if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initializeCalendarApp, { once: true });
+      document.addEventListener('DOMContentLoaded', () => {
+        initializeCalendarApp();
+        loadAdsterraBanner();
+      }, { once: true });
     } else {
       initializeCalendarApp();
+      loadAdsterraBanner();
     }
   </script>
 <div class="calendar-dialog-overlay" id="calendar-dialog-overlay" role="presentation"><section class="calendar-dialog" role="dialog" aria-modal="true" aria-labelledby="calendar-dialog-title"><div class="calendar-dialog-head"><img class="calendar-dialog-logo" src="img_app_icon.jpg?v=20261128-2" alt="Bodo Calendar logo"><div><div class="calendar-dialog-brand">BODO CALENDAR • PERSONAL REMINDER</div><div class="calendar-dialog-title" id="calendar-dialog-title">Message</div></div></div><div class="calendar-dialog-message" id="calendar-dialog-message"></div><div class="calendar-dialog-actions" id="calendar-dialog-actions"></div></section></div>
