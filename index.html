@@ -1803,6 +1803,67 @@
       .brand-icon {width:44px !important;height:44px !important;flex-basis:44px !important;}
     }
 
+  
+    
+    /* Automatic desktop presentation: browser Desktop site / desktop screens.
+       Mobile compact rules remain active only below this breakpoint. */
+    @media (min-width: 900px) {
+      body { padding-bottom: 48px; }
+      .container {
+        width: min(100% - 48px, 1200px) !important;
+        max-width: 1200px !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+      header {
+        width: min(100% - 48px, 1200px) !important;
+        max-width: 1200px !important;
+        padding: 18px 24px !important;
+      }
+      .brand-icon { width: 58px !important; height: 58px !important; flex-basis: 58px !important; }
+      .brand-title { font-size: 21px !important; letter-spacing: .8px !important; }
+      .brand-sub { font-size: 13px !important; }
+      .hamburger-btn { width: 48px !important; height: 48px !important; }
+      .icon-btn { width: 42px; height: 42px; font-size: 17px; }
+      .header-actions { gap: 10px; }
+      .bulletin-card,.detection-card,.calendar-section,.notes-card { padding: 20px 22px; border-radius: 18px; }
+      .bulletin-card,.hero-card,.forecast-row,.detection-card,.calendar-section { margin-top: 18px; }
+      .hero-bg { height: 300px; }
+      .hero-overlay { padding: 24px 28px; }
+      .bodo-date-main { font-size: 34px; }
+      .bodo-date-dev { font-size: 18px; }
+      .bodo-year-sub { font-size: 14px; }
+      .english-date-pill { padding: 10px 14px; }
+      .english-date-pill .lbl { font-size: 11px; }
+      .english-date-pill .val { font-size: 17px; }
+      .english-date-pill .day { font-size: 13px; }
+      .forecast-row { gap: 16px; }
+      .forecast-card { padding: 18px 14px; border-radius: 14px; }
+      .forecast-day-label,.forecast-eng-date { font-size: 13px; }
+      .forecast-bodo-date { font-size: 24px; margin: 8px 0; }
+      .detection-title,.notes-title { font-size: 17px; }
+      .detection-row { font-size: 15px; gap: 14px; }
+      .detection-label { min-width: 125px; }
+      .calendar-section { padding: 22px; }
+      .calendar-nav { margin-bottom: 18px; }
+      .month-title-bodo { font-size: 23px; }
+      .month-title-eng { font-size: 14px; }
+      .nav-btn { width: 44px; height: 44px; font-size: 18px; }
+      .weekdays-header { margin-bottom: 12px; }
+      .weekday-item { font-size: 14px; }
+      .grid-days { gap: 8px; }
+      .day-cell { aspect-ratio: 1.35; min-height: 92px; border-radius: 12px; padding: 8px; }
+      .day-cell .eng-num { font-size: 12px; }
+      .day-cell .bodo-num { font-size: 23px; }
+      .day-cell .event-dot,.day-cell .holiday-dot { width: 6px; height: 6px; }
+      .section-title { font-size: 16px; margin: 22px 0 12px; }
+      .ticker-container { gap: 12px; }
+      .news-card { padding: 16px 18px; }
+      .news-title { font-size: 16px; }
+      .news-body { font-size: 14px; }
+      .app-footer { width: min(100% - 48px, 1200px); max-width: 1200px; margin-top: 32px; }
+    }
+
   </style>
 </head>
 <body>
