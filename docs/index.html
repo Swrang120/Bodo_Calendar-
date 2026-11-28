@@ -1868,6 +1868,18 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+  <section id="bodo-login-gate" role="dialog" aria-modal="true" aria-labelledby="bodo-login-title" style="position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(5,10,20,.97);backdrop-filter:blur(14px);">
+    <div style="width:min(100%,390px);padding:28px 22px;border:1px solid rgba(129,140,248,.38);border-radius:22px;background:linear-gradient(145deg,#17233b,#0b1220);box-shadow:0 24px 80px rgba(0,0,0,.55);text-align:center;color:#F8FAFC;">
+      <img src="img_app_icon.jpg?v=20261128-2" alt="Bodo Calendar" style="width:76px;height:76px;border-radius:20px;object-fit:cover;margin:0 auto 18px;border:1px solid rgba(255,255,255,.18);">
+      <div style="font-size:11px;font-weight:900;letter-spacing:1.5px;color:#A5B4FC;margin-bottom:9px;">WELCOME TO</div>
+      <h1 id="bodo-login-title" style="font-size:23px;line-height:1.25;margin:0 0 10px;color:#FFFFFF;">BODO CALENDAR</h1>
+      <p style="font-size:13px;line-height:1.6;color:#CBD5E1;margin:0 0 20px;">Sign in with your Google account to access the Bodo Calendar. Calendar content is available only after login.</p>
+      <div id="bodo-login-gate-status" aria-live="polite" style="font-size:12px;line-height:1.5;color:#C7D2FE;margin-bottom:14px;">Checking secure sign-in…</div>
+      <button id="bodo-login-gate-button" type="button" onclick="signInToBodoCalendar()" style="width:100%;min-height:48px;padding:0 16px;border:0;border-radius:12px;background:#FFFFFF;color:#111827;font-size:14px;font-weight:900;cursor:pointer;">Continue with Google</button>
+      <div style="font-size:10px;color:#94A3B8;margin-top:14px;">Secure Google sign-in • Bodo Calendar</div>
+    </div>
+  </section>
+
 
   <!-- SIDEBAR DRAWER OVERLAY -->
   <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
@@ -1875,11 +1887,11 @@
   <!-- SIDEBAR DRAWER (Matches User Screenshot Exactly) -->
   <aside class="sidebar-drawer" id="app-sidebar">
     <div class="sidebar-header">
-      <div class="sidebar-user-card" style="cursor:default;" title="Free calendar access">
+      <div class="sidebar-user-card" style="cursor:default;" title="Google sign-in required">
         <div class="sidebar-avatar"><img src="img_app_icon.jpg?v=20261128-2" alt="Bodo Calendar"></div>
         <div class="sidebar-user-info">
           <div class="sidebar-user-name">Bodo Calendar</div>
-          <div class="sidebar-user-email" id="bodo-sidebar-user-email">Free • Sign in optional</div>
+          <div class="sidebar-user-email" id="bodo-sidebar-user-email">Sign in required</div>
         </div>
       </div>
       <button class="sidebar-close-btn" onclick="closeSidebar()" title="Close Sidebar">✕</button>
@@ -2446,29 +2458,29 @@
       const signOut = document.getElementById("bodo-google-signout");
       const sidebarEmail = document.getElementById("bodo-sidebar-user-email");
       const headerButton = document.getElementById("bodo-header-google-btn");
+      const loginGate = document.getElementById("bodo-login-gate");
+      const gateStatus = document.getElementById("bodo-login-gate-status");
+      const gateButton = document.getElementById("bodo-login-gate-button");
 
       if (user) {
+        if (loginGate) loginGate.style.display = "none";
         const displayName = user.user_metadata?.full_name || user.user_metadata?.name || "Google account";
         const email = user.email || "";
         if (status) status.textContent = "Signed in as " + displayName + (email ? " • " + email : "");
         if (signIn) signIn.hidden = true;
         if (signOut) signOut.hidden = false;
         if (sidebarEmail) sidebarEmail.textContent = email || "Google account connected";
-        if (headerButton) {
-          headerButton.textContent = "Google Connected ✓";
-          headerButton.disabled = true;
-          headerButton.title = email || "Google account connected";
-        }
+        if (headerButton) { headerButton.textContent = "Google Connected ✓"; headerButton.disabled = true; headerButton.title = email || "Google account connected"; }
+        if (gateButton) { gateButton.disabled = false; gateButton.textContent = "Continue with Google"; }
       } else {
-        if (status) status.textContent = "Calendar access is free. Sign in is optional.";
+        if (loginGate) loginGate.style.display = "flex";
+        if (gateStatus) gateStatus.textContent = "Google sign-in is required before the calendar can be viewed.";
+        if (status) status.textContent = "Google sign-in is required to access the calendar.";
         if (signIn) signIn.hidden = false;
         if (signOut) signOut.hidden = true;
-        if (sidebarEmail) sidebarEmail.textContent = "Free • Sign in optional";
-        if (headerButton) {
-          headerButton.textContent = "Continue with Google";
-          headerButton.disabled = false;
-          headerButton.title = "Sign in with Google";
-        }
+        if (sidebarEmail) sidebarEmail.textContent = "Sign in required";
+        if (headerButton) { headerButton.textContent = "Continue with Google"; headerButton.disabled = false; headerButton.title = "Sign in with Google"; }
+        if (gateButton) { gateButton.disabled = false; gateButton.textContent = "Continue with Google"; }
       }
     }
 
@@ -2496,11 +2508,13 @@
           const { data, error } = await bodoAuthClient.auth.getSession();
           if (error) throw error;
           updateBodoAuthUI(data.session?.user || null);
+          if (data.session?.user) startCalendarForAuthenticatedUser();
 
           if (!bodoAuthListenerRegistered) {
             bodoAuthListenerRegistered = true;
             bodoAuthClient.auth.onAuthStateChange((_event, session) => {
               updateBodoAuthUI(session?.user || null);
+              if (session?.user) startCalendarForAuthenticatedUser();
             });
           }
           return bodoAuthClient;
@@ -2517,24 +2531,26 @@
     async function signInToBodoCalendar() {
       const headerButton = document.getElementById("bodo-header-google-btn");
       const sidebarButton = document.getElementById("bodo-google-signin");
+      const gateButton = document.getElementById("bodo-login-gate-button");
+      const gateStatus = document.getElementById("bodo-login-gate-status");
+      if (gateButton) { gateButton.disabled = true; gateButton.textContent = "Connecting to Google…"; }
+      if (gateStatus) gateStatus.textContent = "Opening secure Google sign-in…";
       if (headerButton) { headerButton.disabled = true; headerButton.textContent = "Connecting…"; }
-      if (sidebarButton) { sidebarButton.disabled = true; sidebarButton.textContent = "Connecting to Google…"; }
-
+      if (sidebarButton) { sidebarButton.disabled = true; sidebarButton.textContent = "Connecting…"; }
       try {
         const client = await initializeBodoGoogleAuth();
         if (!client) throw new Error("Authentication client is unavailable.");
         const { error } = await client.auth.signInWithOAuth({
           provider: "google",
-          options: {
-            redirectTo: BODO_AUTH_REDIRECT_URL,
-            queryParams: { access_type: "offline", prompt: "select_account" }
-          }
+          options: { redirectTo: BODO_AUTH_REDIRECT_URL, queryParams: { access_type: "offline", prompt: "select_account" } }
         });
         if (error) throw error;
       } catch (error) {
         console.error("Bodo Calendar Google sign-in failed:", error);
-        setBodoAuthMessage("Google sign-in failed to start: " + (error.message || "Please try again."));
-        window.alert("Google sign-in could not start. Please check the internet connection and Supabase redirect allow-list.");
+        setBodoAuthMessage("Google sign-in failed: " + (error.message || "Please try again."));
+        if (gateStatus) gateStatus.textContent = "Sign-in did not start. Check your connection and try again.";
+        window.alert("Google sign-in could not start. Check internet and Supabase redirect allow-list.");
+        if (gateButton) { gateButton.disabled = false; gateButton.textContent = "Continue with Google"; }
         if (headerButton) { headerButton.disabled = false; headerButton.textContent = "Continue with Google"; }
         if (sidebarButton) { sidebarButton.disabled = false; sidebarButton.textContent = "Continue with Google"; }
       }
@@ -3664,22 +3680,27 @@
       window.addEventListener("pageshow", handleCalendarDateRollover);
     }
 
-    // Fast first paint: initialize the calendar as soon as the DOM is ready.
-    function initializeCalendarApp() {
-      initializeBodoGoogleAuth();
+    // Calendar content and data requests start only after Supabase confirms a Google session.
+    let calendarStartedForSession = false;
+    function startCalendarForAuthenticatedUser() {
+      if (calendarStartedForSession) return;
+      calendarStartedForSession = true;
       pruneExpiredNotes();
       resetToToday();
       renderNews();
       checkTodayNotesAlert();
       startMidnightAutoRollover();
-
-      // Network extras must never delay the calendar's first usable render.
       window.setTimeout(() => {
         fetchSupabaseAnnouncements();
         loadAdsterraBanner();
       }, 1200);
     }
 
+    function initializeCalendarApp() {
+      const gate = document.getElementById("bodo-login-gate");
+      if (gate) gate.style.display = "flex";
+      initializeBodoGoogleAuth();
+    }
 
     // Daily Bodo cultural fact. The same local-calendar day shows the same fact to every visitor.
     (() => {
