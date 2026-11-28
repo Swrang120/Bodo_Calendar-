@@ -1648,6 +1648,25 @@
 .sidebar-menu-item:hover .menu-icon{color:#67E8F9;border-color:rgba(103,232,249,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 20px rgba(34,211,238,.18)}
 .sidebar-avatar{overflow:hidden;border:1px solid rgba(165,180,252,.45);box-shadow:0 0 18px rgba(99,102,241,.18)}
 .sidebar-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Sidebar in-drawer section viewer: keep navigation content inside the drawer */
+.sidebar-content-view{display:none;padding:12px 10px 18px;min-height:160px}
+.sidebar-content-view.active{display:block}
+.sidebar-content-back{display:flex;align-items:center;gap:9px;width:100%;min-height:44px;padding:10px 12px;margin:0 0 12px;border:1px solid rgba(129,140,248,.32);border-radius:13px;color:#E0E7FF;background:linear-gradient(110deg,rgba(99,102,241,.2),rgba(14,165,233,.12));font-weight:800;font-size:12px;text-align:left;cursor:pointer}
+.sidebar-content-heading{font-size:14px;font-weight:900;color:#F8FAFC;margin:2px 0 12px}
+.sidebar-content-body{width:100%;max-width:100%;min-width:0;overflow-wrap:anywhere}
+.sidebar-content-body>*{max-width:100%!important;box-sizing:border-box}
+.sidebar-content-body .hero-card,.sidebar-content-body .bulletin-card,.sidebar-content-body .detection-card,.sidebar-content-body .notes-card,.sidebar-content-body .calendar-section,.sidebar-content-body .ticker-container{margin:0 0 12px!important;width:100%!important}
+.sidebar-content-body .hero-card{min-height:240px!important}
+.sidebar-content-body .hero-bg{object-fit:cover}
+.sidebar-content-body .calendar-section{overflow-x:auto}
+.sidebar-content-body .calendar-grid{min-width:500px}
+.sidebar-content-body .notes-add-btn,.sidebar-content-body button{min-height:40px}
+.sidebar-content-body .ticker-container{max-height:65vh;overflow-y:auto}
+.sidebar-scrollable.is-viewing .sidebar-quick-access{display:none}
+.sidebar-scrollable.is-viewing .sidebar-content-view{display:block}
+.sidebar-scrollable.is-viewing .sidebar-notes-card{display:none}
+
   </style>
 </head>
 <body>
@@ -1668,7 +1687,12 @@
       <button class="sidebar-close-btn" onclick="closeSidebar()" title="Close Sidebar">✕</button>
     </div>
 
-    <div class="sidebar-scrollable">
+    <div class="sidebar-scrollable"><section class="sidebar-content-view" id="sidebar-content-view" aria-live="polite">
+  <button class="sidebar-content-back" type="button" onclick="closeSidebarSection()">‹ <span>Back to Menu</span></button>
+  <div class="sidebar-content-heading" id="sidebar-content-heading">Section</div>
+  <div class="sidebar-content-body" id="sidebar-content-body"></div>
+</section>
+
       <div class="sidebar-section-label">QUICK ACCESS</div>
       <div class="sidebar-menu-card">
         <div class="sidebar-menu-item" onclick="goToSection('daily-bulletin')"><div class="menu-item-left"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l4 3V7l-4 3H4Zm11-1a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg></span><span class="menu-text">Today's Bulletin</span></div><span class="menu-arrow">›</span></div>
@@ -2311,17 +2335,70 @@
       document.getElementById('app-sidebar').classList.remove('active');
     }
 
-    function goToSection(id) {
-      closeSidebar();
-      const target = document.getElementById(id);
-      if (target) window.setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
+
+    // Render selected menu content inside the drawer instead of scrolling the page.
+    let sidebarMovedNodes = [];
+    let sidebarRestoreMarker = null;
+    const sidebarSectionTitles = {
+      "daily-bulletin":"Today's Bulletin",
+      "hero-date-card":"Today's Bodo Date",
+      "smart-detection-card":"Holiday & Puja Details",
+      "date-notes-card":"Date Notes & Reminders",
+      "calendar-main":"Monthly Calendar",
+      "news-section":"Cultural News"
+    };
+
+    function restoreSidebarSectionNodes() {
+      if (sidebarRestoreMarker && sidebarRestoreMarker.parentNode) {
+        const parent = sidebarRestoreMarker.parentNode;
+        sidebarMovedNodes.forEach(node => parent.insertBefore(node, sidebarRestoreMarker));
+        parent.removeChild(sidebarRestoreMarker);
+      }
+      sidebarMovedNodes = [];
+      sidebarRestoreMarker = null;
     }
+
+    function closeSidebarSection() {
+      restoreSidebarSectionNodes();
+      const scrollable = document.querySelector('.sidebar-scrollable');
+      if (scrollable) scrollable.classList.remove('is-viewing');
+      const body = document.getElementById('sidebar-content-body');
+      if (body) body.innerHTML = '';
+      const view = document.getElementById('sidebar-content-view');
+      if (view) view.classList.remove('active');
+    }
+
+    function goToSection(id) {
+      const target = document.getElementById(id);
+      const body = document.getElementById('sidebar-content-body');
+      const heading = document.getElementById('sidebar-content-heading');
+      const scrollable = document.querySelector('.sidebar-scrollable');
+      if (!target || !body || !heading || !scrollable) return;
+
+      closeSidebarSection();
+      const marker = document.createComment('sidebar-section-origin-' + id);
+      target.parentNode.insertBefore(marker, target);
+      sidebarRestoreMarker = marker;
+      sidebarMovedNodes = [target];
+
+      // Cultural News consists of a heading and its live news list.
+      if (id === 'news-section' && target.nextElementSibling && target.nextElementSibling.id === 'news-container') {
+        sidebarMovedNodes.push(target.nextElementSibling);
+      }
+
+      heading.textContent = sidebarSectionTitles[id] || 'Calendar Section';
+      sidebarMovedNodes.forEach(node => body.appendChild(node));
+      scrollable.classList.add('is-viewing');
+      const view = document.getElementById('sidebar-content-view');
+      if (view) view.classList.add('active');
+      body.scrollTop = 0;
+    }
+
 
     // Support & Feedback Modal Controls (Direct to sboro3235@gmail.com)
     let currentFeedbackCategory = "Chat";
 
     function openFeedbackModal(category) {
-      closeSidebar();
       currentFeedbackCategory = category;
       const titleEl = document.getElementById('feedback-modal-title');
       const subjectEl = document.getElementById('fb-subject');
@@ -2346,7 +2423,6 @@
     }
 
     function openWhatsAppCommunity() {
-      closeSidebar();
       openModal('modal-whatsapp');
     }
 
@@ -2356,7 +2432,6 @@
     }
 
     function openLegalModal(type) {
-      closeSidebar();
       if (type === 'privacy') {
         openModal('modal-privacy');
       } else if (type === 'terms') {
