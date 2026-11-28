@@ -2342,8 +2342,8 @@
         <button class="modal-close" onclick="closeModal('modal-privacy')">✕</button>
       </div>
       <div style="font-size: 12px; color: #CBD5E1; line-height: 1.5; max-height: 55vh; overflow-y: auto; padding-right: 4px;">
-        <p><strong>1. Free Access:</strong> Bodo San Calendar remains free to browse without an account. Optional Google sign-in is provided for account-based features.</p>
-        <p style="margin-top: 8px;"><strong>2. Google Sign-In:</strong> If you choose to sign in, Google account identity details such as your name, email address, and profile image may be received through the authentication provider. Signing out ends the session on this device.</p>
+        <p><strong>1. Account Access:</strong> A Google account sign-in is required before the Bodo San Calendar and its calendar data can be viewed. The calendar remains free to use after sign-in.</p>
+        <p style="margin-top: 8px;"><strong>2. Google Sign-In:</strong> Google account identity details such as your name, email address, and profile image may be received through the authentication provider to create your signed-in session. Signing out locks the calendar on this device.</p>
         <p style="margin-top: 8px;"><strong>3. Direct Communication:</strong> Feedback and issues submitted through the app are delivered directly to the designated support mailbox: <strong>sboro3235@gmail.com</strong>.</p>
         <p style="margin-top: 8px;"><strong>4. Device Safety:</strong> The application does not require any dangerous runtime permissions.</p>
       </div>
@@ -2383,7 +2383,7 @@
         <input type="text" id="note-input-title" class="note-composer-input" maxlength="90" placeholder="e.g. Important work, meeting, reminder">
         <label class="note-field-label" for="note-input-content">NOTE DETAILS</label>
         <textarea id="note-input-content" class="note-composer-textarea" maxlength="1200" placeholder="Write your reminder or details here..."></textarea>
-        <div class="note-composer-hint">🔒 Saved privately on this device. No account needed.</div>
+        <div class="note-composer-hint">🔒 Saved privately on this device.</div>
         <div class="note-composer-actions">
           <button class="note-composer-save" onclick="saveCurrentDateNote()">💾 Save Note</button>
           <button class="note-composer-cancel" onclick="closeNoteComposer()">Cancel</button>
@@ -2470,16 +2470,16 @@
         if (signIn) signIn.hidden = true;
         if (signOut) signOut.hidden = false;
         if (sidebarEmail) sidebarEmail.textContent = email || "Google account connected";
-        if (headerButton) { headerButton.textContent = "Google Connected ✓"; headerButton.disabled = true; headerButton.title = email || "Google account connected"; }
+        if (headerButton) { headerButton.textContent = "Sign out"; headerButton.disabled = false; headerButton.title = email ? "Signed in as " + email + " — click to sign out" : "Sign out"; headerButton.onclick = signOutFromBodoCalendar; }
         if (gateButton) { gateButton.disabled = false; gateButton.textContent = "Continue with Google"; }
       } else {
         if (loginGate) loginGate.style.display = "flex";
-        if (gateStatus) gateStatus.textContent = "Google sign-in is required before the calendar can be viewed.";
+        if (gateStatus) gateStatus.textContent = "Sign in with Google to unlock the Bodo Calendar.";
         if (status) status.textContent = "Google sign-in is required to access the calendar.";
         if (signIn) signIn.hidden = false;
         if (signOut) signOut.hidden = true;
         if (sidebarEmail) sidebarEmail.textContent = "Sign in required";
-        if (headerButton) { headerButton.textContent = "Continue with Google"; headerButton.disabled = false; headerButton.title = "Sign in with Google"; }
+        if (headerButton) { headerButton.textContent = "Continue with Google"; headerButton.disabled = false; headerButton.title = "Sign in with Google"; headerButton.onclick = signInToBodoCalendar; }
         if (gateButton) { gateButton.disabled = false; gateButton.textContent = "Continue with Google"; }
       }
     }
@@ -2490,9 +2490,12 @@
 
       bodoAuthInitPromise = (async () => {
         try {
+          const gateStatus = document.getElementById("bodo-login-gate-status");
+          if (gateStatus) gateStatus.textContent = "Connecting securely to Google sign-in…";
           setBodoAuthMessage("Connecting securely to Google sign-in…");
+
           const supabaseLibrary = await loadBodoSupabaseLibrary();
-          bodoAuthClient = supabaseLibrary.createClient(
+          const client = supabaseLibrary.createClient(
             BODO_AUTH_SUPABASE_URL,
             BODO_AUTH_SUPABASE_KEY,
             {
@@ -2505,26 +2508,34 @@
             }
           );
 
-          const { data, error } = await bodoAuthClient.auth.getSession();
+          const { data, error } = await client.auth.getSession();
           if (error) throw error;
+
+          bodoAuthClient = client;
           updateBodoAuthUI(data.session?.user || null);
-          if (data.session?.user) startCalendarForAuthenticatedUser();
 
           if (!bodoAuthListenerRegistered) {
             bodoAuthListenerRegistered = true;
-            bodoAuthClient.auth.onAuthStateChange((_event, session) => {
+            client.auth.onAuthStateChange((_event, session) => {
               updateBodoAuthUI(session?.user || null);
               if (session?.user) startCalendarForAuthenticatedUser();
             });
           }
-          return bodoAuthClient;
+
+          if (data.session?.user) startCalendarForAuthenticatedUser();
+          else if (gateStatus) gateStatus.textContent = "Sign in with Google to unlock the Bodo Calendar.";
+          return client;
         } catch (error) {
           console.error("Bodo Calendar Google Auth initialization failed:", error);
-          setBodoAuthMessage("Google sign-in could not initialize. Check your internet connection and refresh.");
+          const message = "Google sign-in could not connect. Check your internet connection and try again.";
+          setBodoAuthMessage(message);
+          const gateStatus = document.getElementById("bodo-login-gate-status");
+          if (gateStatus) gateStatus.textContent = message;
           bodoAuthInitPromise = null;
           return null;
         }
       })();
+
       return bodoAuthInitPromise;
     }
 
