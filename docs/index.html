@@ -2399,12 +2399,46 @@
     const SUPABASE_URL = "https://rwqecmerqyxvgdewfsrv.supabase.co";
     const SUPABASE_KEY = "sb_publishable_KzTjI1ao6jTf0MKNTSD6JQ_Iigfvhrx";
 
-    // Separate authentication client: MAIRA Supabase is used only for Google sign-in.
-    // This is a public publishable key; never place a service-role key or Google client secret in frontend code.
+    // Bodo Calendar Google Authentication uses MAIRA's Supabase Auth only.
+    // The calendar's existing announcements/data project above is intentionally separate.
     const BODO_AUTH_SUPABASE_URL = "https://cdvsjjexshalhudmmsei.supabase.co";
     const BODO_AUTH_SUPABASE_KEY = "sb_publishable_dvEFqQdzmjIwLObWMAMzGQ_hJyn0T_m";
+    const BODO_AUTH_REDIRECT_URL = "https://swrang120.github.io/Bodo_Calendar-/";
     let bodoAuthClient = null;
+    let bodoAuthInitPromise = null;
     let bodoAuthListenerRegistered = false;
+
+    function setBodoAuthMessage(message) {
+      const status = document.getElementById("bodo-auth-status");
+      if (status) status.textContent = message;
+    }
+
+    function loadBodoSupabaseLibrary() {
+      if (window.supabase?.createClient) return Promise.resolve(window.supabase);
+      if (window.__bodoSupabaseLoadPromise) return window.__bodoSupabaseLoadPromise;
+
+      window.__bodoSupabaseLoadPromise = new Promise((resolve, reject) => {
+        const sources = [
+          "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",
+          "https://unpkg.com/@supabase/supabase-js@2"
+        ];
+        let index = 0;
+        const tryNext = () => {
+          if (window.supabase?.createClient) return resolve(window.supabase);
+          if (index >= sources.length) return reject(new Error("Supabase JS library failed to load from both CDNs."));
+          const script = document.createElement("script");
+          script.src = sources[index++];
+          script.async = true;
+          script.onload = () => window.supabase?.createClient
+            ? resolve(window.supabase)
+            : tryNext();
+          script.onerror = tryNext;
+          document.head.appendChild(script);
+        };
+        tryNext();
+      });
+      return window.__bodoSupabaseLoadPromise;
+    }
 
     function updateBodoAuthUI(user) {
       const status = document.getElementById("bodo-auth-status");
@@ -2412,83 +2446,120 @@
       const signOut = document.getElementById("bodo-google-signout");
       const sidebarEmail = document.getElementById("bodo-sidebar-user-email");
       const headerButton = document.getElementById("bodo-header-google-btn");
-      if (!status || !signIn || !signOut) return;
 
       if (user) {
         const displayName = user.user_metadata?.full_name || user.user_metadata?.name || "Google account";
         const email = user.email || "";
-        status.textContent = "Signed in as " + displayName + (email ? " • " + email : "");
-        signIn.hidden = true;
-        signOut.hidden = false;
+        if (status) status.textContent = "Signed in as " + displayName + (email ? " • " + email : "");
+        if (signIn) signIn.hidden = true;
+        if (signOut) signOut.hidden = false;
         if (sidebarEmail) sidebarEmail.textContent = email || "Google account connected";
-        if (headerButton) { headerButton.textContent = "Google Connected ✓"; headerButton.disabled = true; headerButton.title = email || "Google account connected"; }
+        if (headerButton) {
+          headerButton.textContent = "Google Connected ✓";
+          headerButton.disabled = true;
+          headerButton.title = email || "Google account connected";
+        }
       } else {
-        status.textContent = "Calendar access is free. Sign in is optional.";
-        if (headerButton) { headerButton.textContent = "Continue with Google"; headerButton.disabled = false; headerButton.title = "Sign in with Google"; }
-        signIn.hidden = false;
-        signOut.hidden = true;
+        if (status) status.textContent = "Calendar access is free. Sign in is optional.";
+        if (signIn) signIn.hidden = false;
+        if (signOut) signOut.hidden = true;
         if (sidebarEmail) sidebarEmail.textContent = "Free • Sign in optional";
+        if (headerButton) {
+          headerButton.textContent = "Continue with Google";
+          headerButton.disabled = false;
+          headerButton.title = "Sign in with Google";
+        }
       }
     }
 
     async function initializeBodoGoogleAuth() {
-      const status = document.getElementById("bodo-auth-status");
-      if (!window.supabase?.createClient) {
-        if (status) status.textContent = "Google sign-in could not load. Please refresh and try again.";
-        return;
-      }
-      try {
-        bodoAuthClient = window.supabase.createClient(BODO_AUTH_SUPABASE_URL, BODO_AUTH_SUPABASE_KEY, {
-          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-        });
-        const { data, error } = await bodoAuthClient.auth.getSession();
-        if (error) throw error;
-        updateBodoAuthUI(data.session?.user || null);
+      if (bodoAuthClient) return bodoAuthClient;
+      if (bodoAuthInitPromise) return bodoAuthInitPromise;
 
-        if (!bodoAuthListenerRegistered) {
-          bodoAuthListenerRegistered = true;
-          bodoAuthClient.auth.onAuthStateChange((_event, session) => {
-            updateBodoAuthUI(session?.user || null);
-          });
+      bodoAuthInitPromise = (async () => {
+        try {
+          setBodoAuthMessage("Connecting securely to Google sign-in…");
+          const supabaseLibrary = await loadBodoSupabaseLibrary();
+          bodoAuthClient = supabaseLibrary.createClient(
+            BODO_AUTH_SUPABASE_URL,
+            BODO_AUTH_SUPABASE_KEY,
+            {
+              auth: {
+                persistSession: true,
+                autoRefreshToken: true,
+                detectSessionInUrl: true,
+                flowType: "pkce"
+              }
+            }
+          );
+
+          const { data, error } = await bodoAuthClient.auth.getSession();
+          if (error) throw error;
+          updateBodoAuthUI(data.session?.user || null);
+
+          if (!bodoAuthListenerRegistered) {
+            bodoAuthListenerRegistered = true;
+            bodoAuthClient.auth.onAuthStateChange((_event, session) => {
+              updateBodoAuthUI(session?.user || null);
+            });
+          }
+          return bodoAuthClient;
+        } catch (error) {
+          console.error("Bodo Calendar Google Auth initialization failed:", error);
+          setBodoAuthMessage("Google sign-in could not initialize. Check your internet connection and refresh.");
+          bodoAuthInitPromise = null;
+          return null;
         }
-      } catch (error) {
-        console.error("Bodo Calendar auth initialization failed:", error);
-        if (status) status.textContent = "Unable to check Google sign-in status. Please refresh.";
-      }
+      })();
+      return bodoAuthInitPromise;
     }
 
     async function signInToBodoCalendar() {
-      if (!bodoAuthClient) await initializeBodoGoogleAuth();
-      if (!bodoAuthClient) return;
-      const button = document.getElementById("bodo-google-signin");
-      if (button) { button.disabled = true; button.textContent = "Connecting to Google…"; }
+      const headerButton = document.getElementById("bodo-header-google-btn");
+      const sidebarButton = document.getElementById("bodo-google-signin");
+      if (headerButton) { headerButton.disabled = true; headerButton.textContent = "Connecting…"; }
+      if (sidebarButton) { sidebarButton.disabled = true; sidebarButton.textContent = "Connecting to Google…"; }
+
       try {
-        const { error } = await bodoAuthClient.auth.signInWithOAuth({
+        const client = await initializeBodoGoogleAuth();
+        if (!client) throw new Error("Authentication client is unavailable.");
+        const { error } = await client.auth.signInWithOAuth({
           provider: "google",
-          options: { redirectTo: "https://swrang120.github.io/Bodo_Calendar-/" }
+          options: {
+            redirectTo: BODO_AUTH_REDIRECT_URL,
+            queryParams: { access_type: "offline", prompt: "select_account" }
+          }
         });
         if (error) throw error;
       } catch (error) {
         console.error("Bodo Calendar Google sign-in failed:", error);
-        window.alert("Google sign-in could not start. Please check the Supabase redirect URL settings and try again.");
-        if (button) { button.disabled = false; button.textContent = "Continue with Google"; }
+        setBodoAuthMessage("Google sign-in failed to start: " + (error.message || "Please try again."));
+        window.alert("Google sign-in could not start. Please check the internet connection and Supabase redirect allow-list.");
+        if (headerButton) { headerButton.disabled = false; headerButton.textContent = "Continue with Google"; }
+        if (sidebarButton) { sidebarButton.disabled = false; sidebarButton.textContent = "Continue with Google"; }
       }
     }
 
     async function signOutFromBodoCalendar() {
-      if (!bodoAuthClient) return;
+      const client = await initializeBodoGoogleAuth();
+      if (!client) return;
       const button = document.getElementById("bodo-google-signout");
       if (button) { button.disabled = true; button.textContent = "Signing out…"; }
       try {
-        const { error } = await bodoAuthClient.auth.signOut();
+        const { error } = await client.auth.signOut();
         if (error) throw error;
+        updateBodoAuthUI(null);
       } catch (error) {
         console.error("Bodo Calendar Google sign-out failed:", error);
-        window.alert("Could not sign out right now. Please try again.");
+        window.alert("Could not sign out: " + (error.message || "Please try again."));
       } finally {
         if (button) { button.disabled = false; button.textContent = "Sign out"; }
       }
     }
+
+    // Explicit globals are required because the page buttons use inline onclick handlers.
+    window.signInToBodoCalendar = signInToBodoCalendar;
+    window.signOutFromBodoCalendar = signOutFromBodoCalendar;
 
     // Traditional Sankranti transition days for 2026 (Solar Calendar)
     // Verified 2026 Bodo solar transitions. Aghon 1 = 17 Nov 2026; Push 1 = 17 Dec 2026.
