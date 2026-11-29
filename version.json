@@ -1,8 +1,8 @@
 {
-  "versionCode": 13,
-  "versionName": "2.11",
-  "title": "Bodo Calendar v2.11",
-  "releaseNotes": "Updated Bodo Calendar app icon and Android build.",
-  "apkUrl": "https://raw.githubusercontent.com/Swrang120/Bodo-Calendar-App/main/app-debug.apk?v=2.11",
+  "versionCode": 14,
+  "versionName": "2.12",
+  "title": "Bodo Calendar v2.12",
+  "releaseNotes": "Updated launcher icon and stable APK signing.",
+  "apkUrl": "https://raw.githubusercontent.com/Swrang120/Bodo-Calendar-App/main/app-debug.apk?v=2.12",
   "forceUpdate": false
 }
