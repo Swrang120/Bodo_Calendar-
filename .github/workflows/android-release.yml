@@ -92,8 +92,8 @@ jobs:
           echo "$INFO"
 
           echo "$INFO" | grep -F "name='com.aistudio.bodocalendar.vzkqte2027'"
-          echo "$INFO" | grep -F "versionCode='14'"
-          echo "$INFO" | grep -F "versionName='2.12'"
+          echo "$INFO" | grep -F "versionCode='15'"
+          echo "$INFO" | grep -F "versionName='2.13'"
 
           SIGNER_INFO=$("$TOOLS/apksigner" verify --print-certs "$APK")
           echo "$SIGNER_INFO"
@@ -114,15 +114,34 @@ jobs:
           test "$CERT" = "$EXPECTED" || { echo "APK signer does not match the configured upload key."; exit 1; }
 
           mkdir -p release-output
-          cp "$APK" release-output/bodo-calendar-v2.12.apk
+          cp "$APK" release-output/bodo-calendar-v2.13.apk
           cp version.json release-output/version.json
 
+          FINGERPRINT=$(printf '%s' "$EXPECTED" | sed 's/../&:/g; s/:$//' | tr '[:lower:]' '[:upper:]')
+          mkdir -p release-output/.well-known
+          python3 - "$FINGERPRINT" <<'PY'
+          import json, sys
+          fingerprint = sys.argv[1]
+          payload = [{
+              "relation": ["delegate_permission/common.handle_all_urls"],
+              "target": {
+                  "namespace": "android_app",
+                  "package_name": "com.aistudio.bodocalendar.vzkqte2027",
+                  "sha256_cert_fingerprints": [fingerprint]
+              }
+          }]
+          with open("release-output/.well-known/assetlinks.json", "w") as f:
+              json.dump(payload, f, indent=2)
+              f.write(chr(10))
+          PY
+
           echo "Release APK verification PASSED."
+          echo "Digital Asset Links generated for the configured release certificate."
 
       - name: Upload verified APK
         uses: actions/upload-artifact@v4
         with:
-          name: bodo-calendar-v2.12-release
+          name: bodo-calendar-v2.13-release
           path: release-output/
           retention-days: 7
 
