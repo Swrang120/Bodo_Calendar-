@@ -98,6 +98,7 @@ jobs:
           CERT=$("$TOOLS/apksigner" verify --print-certs "$APK" \
             | grep "Signer #1 certificate SHA-256 digest:" \
             | head -n 1 | awk '{print $NF}')
+          CERT=$(printf '%s' "$CERT" | tr -d ':' | tr '[:upper:]' '[:lower:]')
 
           EXPECTED=$(keytool -list -v -keystore "$KEYSTORE_PATH" \
             -storepass "$STORE_PASSWORD" -alias upload \
