@@ -17,8 +17,8 @@ android {
     applicationId = "com.aistudio.bodocalendar.vzkqte"
     minSdk = 24
     targetSdk = 36
-    versionCode = 3
-    versionName = "2.1"
+    versionCode = 13
+    versionName = "2.11"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -32,10 +32,10 @@ android {
       keyPassword = System.getenv("KEY_PASSWORD")
     }
     create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
+      storeFile = file(System.getenv("ANDROID_KEYSTORE_PATH") ?: "${rootDir}/debug.keystore")
+      storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: "android"
+      keyAlias = System.getenv("ANDROID_KEY_ALIAS") ?: "androiddebugkey"
+      keyPassword = System.getenv("ANDROID_KEY_PASSWORD") ?: "android"
     }
   }
 
