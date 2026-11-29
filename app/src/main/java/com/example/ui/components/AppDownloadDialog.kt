@@ -146,7 +146,7 @@ fun AppDownloadDialog(
           onClick = {
             val downloadIntent = Intent(
               Intent.ACTION_VIEW,
-              android.net.Uri.parse("https://swrang120.github.io/Bodo_Calendar-/app-debug.apk")
+              android.net.Uri.parse("https://bodo-calendar-2027.web.app/bodo-calendar-v2.12.apk")
             )
             context.startActivity(downloadIntent)
           },

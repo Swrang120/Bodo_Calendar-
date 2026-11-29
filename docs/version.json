@@ -1,8 +1,8 @@
 {
-  "versionCode": 12,
-  "versionName": "2.10",
-  "title": "Bodo Calendar v2.10",
-  "releaseNotes": "Current Android APK download.",
-  "apkUrl": "https://raw.githubusercontent.com/Swrang120/Bodo-Calendar-App/main/app-debug.apk?v=2.10",
+  "versionCode": 14,
+  "versionName": "2.12",
+  "title": "Bodo Calendar v2.12",
+  "releaseNotes": "New Android application package with refreshed launcher icon. The previous app can remain installed separately.",
+  "apkUrl": "https://bodo-calendar-2027.web.app/bodo-calendar-v2.12.apk",
   "forceUpdate": false
 }

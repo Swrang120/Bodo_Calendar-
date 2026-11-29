@@ -14,7 +14,7 @@ android {
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "com.aistudio.bodocalendar.vzkqte"
+    applicationId = "com.aistudio.bodocalendar.vzkqte2027"
     minSdk = 24
     targetSdk = 36
     versionCode = 14
