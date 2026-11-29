@@ -17,8 +17,8 @@ android {
     applicationId = "com.aistudio.bodocalendar.vzkqte2027"
     minSdk = 24
     targetSdk = 36
-    versionCode = 14
-    versionName = "2.12"
+    versionCode = 15
+    versionName = "2.13"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -76,6 +76,7 @@ googleServices { missingGoogleServicesStrategy = MissingGoogleServicesStrategy.W
 // Some unused dependencies are commented out below instead of being removed.
 // This makes it easy to add them back in the future if needed.
 dependencies {
+  implementation("androidx.browser:browser:1.8.0")
   implementation(platform(libs.androidx.compose.bom))
   implementation(platform(libs.firebase.bom))
   // implementation(libs.accompanist.permissions)
