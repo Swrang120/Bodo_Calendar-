@@ -144,6 +144,7 @@ jobs:
           name: bodo-calendar-v2.13-release
           path: release-output/
           retention-days: 7
+          include-hidden-files: true
 
       - name: Cleanup signing files
         if: always()
