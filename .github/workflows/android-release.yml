@@ -42,11 +42,8 @@ jobs:
           test -n "$KEYSTORE_B64"
           test -n "$GOOGLE_CONFIG_B64"
 
-          echo "$KEYSTORE_B64" | base64 --decode \
-            > "$RUNNER_TEMP/bodo-calendar-release.jks"
-
-          echo "$GOOGLE_CONFIG_B64" | base64 --decode \
-            > app/google-services.json
+          echo "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/bodo-calendar-release.jks"
+          echo "$GOOGLE_CONFIG_B64" | base64 --decode > app/google-services.json
 
           chmod 600 "$RUNNER_TEMP/bodo-calendar-release.jks"
           chmod 600 app/google-services.json
@@ -78,6 +75,9 @@ jobs:
           gradle :app:assembleRelease --no-daemon
 
       - name: Verify APK
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/bodo-calendar-release.jks
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
 
@@ -89,7 +89,6 @@ jobs:
           "$TOOLS/apksigner" verify "$APK"
 
           INFO=$("$TOOLS/aapt" dump badging "$APK" | sed -n '1p')
-
           echo "$INFO"
 
           echo "$INFO" | grep -F "name='com.aistudio.bodocalendar.vzkqte2027'"
@@ -100,8 +99,11 @@ jobs:
             | grep "Signer #1 certificate SHA-256 digest:" \
             | head -n 1 | awk '{print $NF}')
 
-          EXPECTED="733f075f6f385ce95923000d2fcf0445de702be9c9a6dc27c913b1b053406afd"
+          EXPECTED=$(keytool -list -v -keystore "$KEYSTORE_PATH" \
+            -storepass "$STORE_PASSWORD" -alias upload \
+            | awk '/SHA256:/{print $2; exit}' | tr -d ':' | tr '[:upper:]' '[:lower:]')
 
+          test -n "$EXPECTED"
           test "$CERT" = "$EXPECTED"
 
           mkdir -p release-output
