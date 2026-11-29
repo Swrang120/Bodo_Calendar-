@@ -3,7 +3,6 @@
     "public": "docs",
     "ignore": [
       "firebase.json",
-      "**/.*",
       "**/node_modules/**"
     ]
   }
