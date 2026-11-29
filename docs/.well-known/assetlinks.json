@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aistudio.bodocalendar.vzkqte2027",
+      "sha256_cert_fingerprints": [
+        "AE:C9:7F:D9:A2:AB:08:0A:6A:BC:22:F6:98:C6:54:7D:B1:DA:A2:B1:10:EF:08:69:D8:92:68:B5:EB:35:24:3E"
+      ]
+    }
+  }
+]

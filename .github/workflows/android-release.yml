@@ -115,7 +115,7 @@ jobs:
 
           mkdir -p release-output
           cp "$APK" release-output/bodo-calendar-v2.13.apk
-          cp version.json release-output/version.json
+          cp docs/version.json release-output/version.json
 
           FINGERPRINT=$(printf '%s' "$EXPECTED" | sed 's/../&:/g; s/:$//' | tr '[:lower:]' '[:upper:]')
           mkdir -p release-output/.well-known

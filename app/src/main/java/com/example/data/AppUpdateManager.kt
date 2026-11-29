@@ -43,7 +43,7 @@ object AppUpdateManager {
           versionName = json.optString("versionName", "2.0"),
           title = json.optString("title", "New Update Available!"),
           releaseNotes = json.optString("releaseNotes", "New features & performance improvements available."),
-          apkUrl = json.optString("apkUrl", "https://bodo-calendar-2027.web.app/bodo-calendar-v2.12.apk"),
+          apkUrl = json.optString("apkUrl", "https://github.com/Swrang120/Bodo_Calendar-/releases/download/v2.13/bodo-calendar-v2.13.apk"),
           forceUpdate = json.optBoolean("forceUpdate", false)
         )
       }
