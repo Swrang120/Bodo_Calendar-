@@ -1,8 +1,8 @@
 {
-  "versionCode": 15,
-  "versionName": "2.13",
-  "title": "Bodo Calendar v2.13",
-  "releaseNotes": "The Android app now opens the same live Bodo Calendar website interface in a verified full-screen Android web experience. Google and email sign-in use the website authentication flow.",
-  "apkUrl": "https://github.com/Swrang120/Bodo_Calendar-/releases/download/v2.13/bodo-calendar-v2.13.apk",
+  "versionCode": 16,
+  "versionName": "2.14",
+  "title": "Bodo Calendar v2.14",
+  "releaseNotes": "Improved Android launch reliability with safer Trusted Web Activity and browser fallback handling.",
+  "apkUrl": "https://github.com/Swrang120/Bodo_Calendar-/releases/download/v2.14/bodo-calendar-v2.14.apk",
   "forceUpdate": false
 }
