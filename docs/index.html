@@ -183,36 +183,17 @@
 
     /* Premium glass action buttons in the top bar */
     .header-actions .icon-btn {
-      width: 44px;
-      height: 44px;
-      flex: 0 0 44px;
-      border-radius: 14px;
-      border: 1px solid rgba(191, 219, 254, .30);
-      color: #F8FAFC;
-      font-size: 18px;
-      background: linear-gradient(145deg, rgba(71, 85, 160, .48), rgba(15, 23, 42, .82));
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 5px 16px rgba(2,6,23,.28);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+      width: 44px; height: 44px; flex: 0 0 44px; border-radius: 14px;
+      border: 1px solid rgba(191,219,254,.30); color: #F8FAFC; font-size: 18px;
+      background: linear-gradient(145deg,rgba(71,85,160,.48),rgba(15,23,42,.82));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16),0 5px 16px rgba(2,6,23,.28);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      transition: transform .18s ease,border-color .18s ease,box-shadow .18s ease;
     }
-    .header-actions .icon-btn:hover {
-      transform: translateY(-2px);
-      border-color: rgba(196, 181, 253, .75);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 8px 20px rgba(2,6,23,.38);
-    }
-    .header-actions .icon-btn:focus-visible {
-      outline: 2px solid #A5B4FC;
-      outline-offset: 3px;
-    }
-    .header-actions .btn-info {
-      background: linear-gradient(145deg, rgba(99,102,241,.42), rgba(30,41,88,.86));
-      border-color: rgba(165,180,252,.48);
-    }
-    .header-actions .btn-download {
-      background: linear-gradient(145deg, rgba(16,185,129,.42), rgba(6,78,59,.88));
-      border-color: rgba(110,231,183,.48);
-    }
+    .header-actions .icon-btn:hover { transform: translateY(-2px); border-color: rgba(196,181,253,.75); box-shadow: inset 0 1px 0 rgba(255,255,255,.2),0 8px 20px rgba(2,6,23,.38); }
+    .header-actions .icon-btn:focus-visible { outline: 2px solid #A5B4FC; outline-offset: 3px; }
+    .header-actions .btn-info { background: linear-gradient(145deg,rgba(99,102,241,.42),rgba(30,41,88,.86)); border-color: rgba(165,180,252,.48); }
+    .header-actions .btn-download { background: linear-gradient(145deg,rgba(16,185,129,.42),rgba(6,78,59,.88)); border-color: rgba(110,231,183,.48); }
 
     .btn-admin {
       background: var(--aronai-red);
@@ -2119,7 +2100,12 @@
       </div>
       <div class="header-actions">
         <button class="icon-btn btn-info" onclick="openModal('modal-info')" title="Month Details" aria-label="Month details">ⓘ</button>
-        <button class="icon-btn btn-download" onclick="openModal('modal-download')" title="Download Bodo Calendar" aria-label="Download Bodo Calendar">↓</button>
+        <button class="icon-btn btn-download" onclick="openModal('modal-download')" title="Download App" aria-label="Download Bodo Calendar App">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <rect x="6.5" y="2.5" width="11" height="19" rx="2.2"></rect>
+            <path d="M10 5.5h4M11 18.2h2M12 9v6m-3-3 3 3 3-3"></path>
+          </svg>
+        </button>
       </div>
     </header>
 
@@ -2345,27 +2331,21 @@
   <div class="modal-overlay" id="modal-download">
     <div class="modal-box">
       <div class="modal-title">
-        <span>Download & Install Android App</span>
-        <button class="modal-close" onclick="closeModal('modal-download')">✕</button>
+        <span>Download Bodo Calendar App</span>
+        <button class="modal-close" onclick="closeModal('modal-download')" aria-label="Close">✕</button>
       </div>
-      <div style="font-size: 13px; color: #E2E8F0; line-height: 1.5; margin-bottom: 12px;">
-        Ye website aur Android application dono ek hi source code se sync hain. Aap direct Android APK install kar sakte hain!
-      </div>
-      <div style="background: var(--aronai-navy); padding: 12px; border-radius: 8px; font-size: 12px; margin-bottom: 12px;">
-        ✅ <strong>Features:</strong> 12:00 AM Midnight Auto-rollover, Puja & Holiday Detector, Daily Morning Audio Alert, Bagurumba Theme.
-      </div>
-    <!-- Android APK is hosted in the dedicated GitHub update repository. -->
-      <a href="https://github.com/Swrang120/Bodo-Calendar-App/raw/refs/heads/main/app-debug.apk"
-         download="Bodo-Calendar.apk"
-         style="text-decoration: none;"
-         aria-label="Download the latest Bodo Calendar Android APK">
-        <button class="modal-btn-submit" style="display: flex; align-items: center; justify-content: center; gap: 8px;">
-          <span>📲</span> <strong>Download & Install Android APK (Direct)</strong>
-        </button>
-      </a>
-      <p style="margin-top:10px;text-align:center;font-size:12px;color:#CBD5E1;">
+      <div style="font-size:14px;color:#E2E8F0;line-height:1.6;margin:4px 0 18px;text-align:center;">
         Download the Android APK directly from GitHub. After downloading, open the file and confirm installation.
-      </p>
+      </div>
+      <a href="https://github.com/Swrang120/Bodo-Calendar-App/raw/refs/heads/main/app-debug.apk" download="Bodo-Calendar.apk"
+         aria-label="Download Bodo Calendar Android APK from GitHub"
+         style="display:flex;align-items:center;justify-content:center;gap:11px;width:100%;box-sizing:border-box;padding:15px 16px;border-radius:14px;border:1px solid rgba(110,231,183,.55);background:linear-gradient(135deg,#059669,#047857);color:#fff;text-decoration:none;font-size:15px;font-weight:800;box-shadow:0 8px 22px rgba(5,150,105,.25);">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="6.5" y="2.5" width="11" height="19" rx="2.2"></rect>
+          <path d="M10 5.5h4M11 18.2h2M12 9v6m-3-3 3 3 3-3"></path>
+        </svg>
+        <span>Download Android App</span>
+      </a>
     </div>
   </div>
 
