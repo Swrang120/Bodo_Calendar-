@@ -2,6 +2,9 @@ name: Bodo Calendar Android Release
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - fix/v2.16-webview-launch
 
 permissions:
   contents: read
@@ -92,13 +95,13 @@ jobs:
           echo "$INFO"
 
           echo "$INFO" | grep -F "name='com.aistudio.bodocalendar.vzkqte2027'"
-          echo "$INFO" | grep -F "versionCode='17'"
-          echo "$INFO" | grep -F "versionName='2.15'"
+          echo "$INFO" | grep -F "versionCode='18'"
+          echo "$INFO" | grep -F "versionName='2.16'"
 
           SIGNER_INFO=$("$TOOLS/apksigner" verify --print-certs "$APK")
           echo "$SIGNER_INFO"
 
-          CERT=$(printf '%s\n' "$SIGNER_INFO" \
+          CERT=$(printf '%s\\n' "$SIGNER_INFO" \
             | sed -nE 's/.*SHA-256 digest: *//p' \
             | head -n 1 | tr -d ': ' | tr '[:upper:]' '[:lower:]')
 
@@ -114,7 +117,7 @@ jobs:
           test "$CERT" = "$EXPECTED" || { echo "APK signer does not match the configured upload key."; exit 1; }
 
           mkdir -p release-output
-          cp "$APK" release-output/bodo-calendar-v2.15.apk
+          cp "$APK" release-output/bodo-calendar-v2.16.apk
           cp docs/version.json release-output/version.json
 
           FINGERPRINT=$(printf '%s' "$EXPECTED" | sed 's/../&:/g; s/:$//' | tr '[:lower:]' '[:upper:]')
@@ -141,7 +144,7 @@ jobs:
       - name: Upload verified APK
         uses: actions/upload-artifact@v4
         with:
-          name: bodo-calendar-v2.15-release
+          name: bodo-calendar-v2.16-release
           path: release-output/
           retention-days: 7
           include-hidden-files: true
