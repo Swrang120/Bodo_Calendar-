@@ -181,14 +181,37 @@
       font-weight: bold;
     }
 
-    .btn-info {
-      background: var(--aronai-surface-variant);
-      color: var(--aronai-gold-light);
+    /* Premium glass action buttons in the top bar */
+    .header-actions .icon-btn {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(191, 219, 254, .30);
+      color: #F8FAFC;
+      font-size: 18px;
+      background: linear-gradient(145deg, rgba(71, 85, 160, .48), rgba(15, 23, 42, .82));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 5px 16px rgba(2,6,23,.28);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
     }
-
-    .btn-download {
-      background: var(--aronai-green);
-      color: #FFFFFF;
+    .header-actions .icon-btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(196, 181, 253, .75);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 8px 20px rgba(2,6,23,.38);
+    }
+    .header-actions .icon-btn:focus-visible {
+      outline: 2px solid #A5B4FC;
+      outline-offset: 3px;
+    }
+    .header-actions .btn-info {
+      background: linear-gradient(145deg, rgba(99,102,241,.42), rgba(30,41,88,.86));
+      border-color: rgba(165,180,252,.48);
+    }
+    .header-actions .btn-download {
+      background: linear-gradient(145deg, rgba(16,185,129,.42), rgba(6,78,59,.88));
+      border-color: rgba(110,231,183,.48);
     }
 
     .btn-admin {
@@ -1505,8 +1528,8 @@
       .brand-title { font-size: 12px; letter-spacing: .2px; }
       .brand-sub { font-size: 9px; }
       .hamburger-btn { width: 34px; height: 34px; margin-right: 2px; }
-      .icon-btn { width: 32px; height: 32px; font-size: 13px; }
-      .header-actions { gap: 4px; }
+      .header-actions .icon-btn { width: 42px; height: 42px; flex-basis: 42px; font-size: 17px; }
+      .header-actions { gap: 7px; }
 
       .bulletin-card { margin-top: 7px; padding: 8px 10px; gap: 5px; border-radius: 11px; }
       .bulletin-title { font-size: 10px; }
@@ -2095,9 +2118,8 @@
         </div>
       </div>
       <div class="header-actions">
-        <button id="bodo-header-google-btn" type="button" onclick="signInToBodoCalendar()" title="Sign in with Google" style="min-height:38px;padding:0 12px;display:flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(129,140,248,.5);border-radius:11px;background:linear-gradient(135deg,rgba(99,102,241,.22),rgba(14,165,233,.16));color:#E0E7FF;font-size:11px;font-weight:900;white-space:nowrap;cursor:pointer;"><svg class="bodo-google-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.9 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12z"/></svg><span class="bodo-google-label">Continue with Google</span></button>
-        <button class="icon-btn btn-info" onclick="openModal('modal-info')" title="Month Details">ℹ</button>
-        <button class="icon-btn btn-download" onclick="openModal('modal-download')" title="Download Android App">📥</button>
+        <button class="icon-btn btn-info" onclick="openModal('modal-info')" title="Month Details" aria-label="Month details">ⓘ</button>
+        <button class="icon-btn btn-download" onclick="openModal('modal-download')" title="Download Bodo Calendar" aria-label="Download Bodo Calendar">↓</button>
       </div>
     </header>
 
