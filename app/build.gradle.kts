@@ -17,8 +17,8 @@ android {
     applicationId = "com.aistudio.bodocalendar.vzkqte2027"
     minSdk = 24
     targetSdk = 36
-    versionCode = 17
-    versionName = "2.15"
+    versionCode = 18
+    versionName = "2.16"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -72,7 +72,6 @@ secrets {
 googleServices { missingGoogleServicesStrategy = MissingGoogleServicesStrategy.WARN }
 
 dependencies {
-  implementation("androidx.browser:browser:1.8.0")
   implementation(platform(libs.androidx.compose.bom))
   implementation(platform(libs.firebase.bom))
   implementation(libs.androidx.activity.compose)
