@@ -2779,7 +2779,8 @@
       } else {
         const prevGMonth = gMonth === 1 ? 12 : gMonth - 1;
         const prevSankranti = SANKRANTI_DAYS_2026[prevGMonth] || 15;
-        const daysInPrev = new Date(gYear, prevGMonth - 1, 0).getDate();
+        // Get the actual length of the previous Gregorian month (month index is 1-based here).
+        const daysInPrev = new Date(gYear, prevGMonth, 0).getDate();
         const daysFromPrev = (daysInPrev - prevSankranti) + 1;
         bDay = daysFromPrev + gDay;
 
