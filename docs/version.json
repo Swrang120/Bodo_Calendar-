@@ -1,8 +1,8 @@
 {
-  "versionCode": 17,
-  "versionName": "2.15",
-  "title": "Bodo Calendar v2.15",
-  "releaseNotes": "Simplified Android startup by removing asynchronous Trusted Web Activity service binding. Opens the live calendar in a Custom Tab with a default-browser fallback.",
-  "apkUrl": "https://github.com/Swrang120/Bodo_Calendar-/releases/download/v2.15/bodo-calendar-v2.15.apk",
+  "versionCode": 18,
+  "versionName": "2.16",
+  "title": "Bodo Calendar v2.16",
+  "releaseNotes": "Keeps the calendar open inside the app using Android System WebView instead of handing off to an external browser. Includes page loading progress and in-app back navigation.",
+  "apkUrl": "https://github.com/Swrang120/Bodo_Calendar-/releases/download/v2.16/bodo-calendar-v2.16.apk",
   "forceUpdate": false
 }
