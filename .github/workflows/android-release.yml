@@ -92,8 +92,8 @@ jobs:
           echo "$INFO"
 
           echo "$INFO" | grep -F "name='com.aistudio.bodocalendar.vzkqte2027'"
-          echo "$INFO" | grep -F "versionCode='16'"
-          echo "$INFO" | grep -F "versionName='2.14'"
+          echo "$INFO" | grep -F "versionCode='17'"
+          echo "$INFO" | grep -F "versionName='2.15'"
 
           SIGNER_INFO=$("$TOOLS/apksigner" verify --print-certs "$APK")
           echo "$SIGNER_INFO"
@@ -114,7 +114,7 @@ jobs:
           test "$CERT" = "$EXPECTED" || { echo "APK signer does not match the configured upload key."; exit 1; }
 
           mkdir -p release-output
-          cp "$APK" release-output/bodo-calendar-v2.14.apk
+          cp "$APK" release-output/bodo-calendar-v2.15.apk
           cp docs/version.json release-output/version.json
 
           FINGERPRINT=$(printf '%s' "$EXPECTED" | sed 's/../&:/g; s/:$//' | tr '[:lower:]' '[:upper:]')
@@ -141,7 +141,7 @@ jobs:
       - name: Upload verified APK
         uses: actions/upload-artifact@v4
         with:
-          name: bodo-calendar-v2.14-release
+          name: bodo-calendar-v2.15-release
           path: release-output/
           retention-days: 7
           include-hidden-files: true
