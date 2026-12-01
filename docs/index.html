@@ -1064,6 +1064,16 @@
       color: #000;
     }
 
+    .sidebar-wallet-balance{margin:4px 0 16px;padding:20px 16px;border:1px solid rgba(167,139,250,.3);border-radius:18px;background:radial-gradient(ellipse at 85% 0%,rgba(139,92,246,.24),transparent 58%),linear-gradient(145deg,#211a32,#111827);box-shadow:0 12px 32px rgba(0,0,0,.22)}
+    .sidebar-wallet-label{font-size:10px;font-weight:900;letter-spacing:1.3px;color:#C4B5FD}
+    .sidebar-wallet-amount{font-size:36px;font-weight:950;letter-spacing:-1.5px;color:#F5F3FF;margin:8px 0}
+    .sidebar-wallet-note,.sidebar-wallet-account{font-size:10px;color:#A5B4FC}
+    .sidebar-wallet-history-title{margin:18px 2px 9px;font-size:10px;font-weight:900;letter-spacing:1px;color:#C4B5FD}
+    .sidebar-wallet-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 9px;margin-bottom:7px;border:1px solid rgba(148,163,184,.13);border-radius:12px;background:rgba(15,23,42,.55)}
+    .sidebar-wallet-detail{min-width:0;display:grid;gap:4px}.sidebar-wallet-detail strong{font-size:11px;color:#F8FAFC;overflow-wrap:anywhere}.sidebar-wallet-detail small{font-size:9px;color:#94A3B8}
+    .sidebar-wallet-delta{font-size:12px;font-weight:900;white-space:nowrap}.sidebar-wallet-delta.positive{color:#86E3BD}.sidebar-wallet-delta.negative{color:#FDA4AF}
+    .sidebar-wallet-empty,.sidebar-wallet-loading{padding:14px;border:1px dashed rgba(167,139,250,.25);border-radius:12px;color:#C4B5FD;font-size:11px;line-height:1.5}
+    .sidebar-wallet-account{margin-top:15px;padding-top:12px;border-top:1px solid rgba(148,163,184,.14);overflow-wrap:anywhere}
     /* Slide-out Sidebar Drawer (Exact Match to User Screenshot) */
     .sidebar-overlay {
       display: none;
@@ -1990,6 +2000,7 @@
         <div class="sidebar-menu-item" onclick="goToSection('calendar-main')"><div class="menu-item-left"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3v3m10-3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Zm3 7h2m3 0h2m-7 4h2m3 0h2"/></svg></span><span class="menu-text">Monthly Calendar</span></div><span class="menu-arrow">›</span></div>
                 <div class="sidebar-menu-item" onclick="goToSection('bodo-culture-card')"><div class="menu-item-left"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4c-8 0-14 4-14 11a5 5 0 0 0 5 5c7 0 9-8 9-16ZM4 21c2-5 6-9 12-13"/></svg></span><span class="menu-text">Bodo Heritage & Daily Fact</span></div><span class="menu-arrow">›</span></div>
         <div class="sidebar-menu-item" onclick="goToSection('news-section')"><div class="menu-item-left"><span class="menu-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10a12 12 0 0 1 16 0M7 13a8 8 0 0 1 10 0m-7 3a3 3 0 0 1 4 0m-2 4h.01"/></svg></span><span class="menu-text">Cultural News</span></div><span class="menu-arrow">›</span></div>
+        <div class="sidebar-menu-item" onclick="openBodoCoinWallet()"><div class="menu-item-left"><span class="menu-icon" aria-hidden="true">🪙</span><span class="menu-text">My Coins & Rewards</span></div><span class="menu-arrow">›</span></div>
       </div>
 
       <section class="sidebar-notes-card" aria-label="Your saved date notes">
@@ -3085,6 +3096,95 @@
       body.scrollTop = 0;
     }
 
+
+    // Bodo Calendar wallet reuses the existing authenticated Bodo Calendar session.
+    // No second sign-in, account creation, or separate Smart AI authentication is used.
+    async function openBodoCoinWallet() {
+      const body = document.getElementById('sidebar-content-body');
+      const heading = document.getElementById('sidebar-content-heading');
+      const scrollable = document.querySelector('.sidebar-scrollable');
+      const view = document.getElementById('sidebar-content-view');
+      if (!body || !heading || !scrollable || !view) return;
+      closeSidebarSection();
+      heading.textContent = 'My Coins & Rewards';
+      body.innerHTML = '<div class="sidebar-wallet-loading">Loading your coin wallet…</div>';
+      scrollable.classList.add('is-viewing');
+      view.classList.add('active');
+      body.scrollTop = 0;
+
+      try {
+        const client = await initializeBodoGoogleAuth();
+        if (!client) throw new Error('Your Bodo Calendar account session is not available. Please sign in through the normal Bodo Calendar login.');
+        const { data: sessionData, error: sessionError } = await client.auth.getSession();
+        if (sessionError) throw sessionError;
+        if (!sessionData.session?.user) {
+          body.textContent = 'Please sign in through your existing Bodo Calendar account. No separate wallet sign-in is needed.';
+          return;
+        }
+        const [balanceResult, historyResult] = await Promise.all([
+          client.rpc('get_my_bodo_calendar_coin_balance'),
+          client.from('bodo_calendar_coin_transactions')
+            .select('id,coin_delta,reason,created_at')
+            .eq('user_id', sessionData.session.user.id)
+            .order('created_at', { ascending: false })
+            .limit(30)
+        ]);
+        if (balanceResult.error) throw balanceResult.error;
+        if (historyResult.error) throw historyResult.error;
+
+        const balance = Number(balanceResult.data || 0);
+        body.replaceChildren();
+        const balanceCard = document.createElement('div');
+        balanceCard.className = 'sidebar-wallet-balance';
+        const label = document.createElement('div');
+        label.className = 'sidebar-wallet-label';
+        label.textContent = 'AVAILABLE COINS';
+        const amount = document.createElement('div');
+        amount.className = 'sidebar-wallet-amount';
+        amount.textContent = '🪙 ' + balance.toLocaleString();
+        const note = document.createElement('div');
+        note.className = 'sidebar-wallet-note';
+        note.textContent = 'Your Bodo Calendar account balance';
+        balanceCard.append(label, amount, note);
+        body.append(balanceCard);
+
+        const historyTitle = document.createElement('div');
+        historyTitle.className = 'sidebar-wallet-history-title';
+        historyTitle.textContent = 'RECENT ACTIVITY';
+        body.append(historyTitle);
+        if (!historyResult.data?.length) {
+          const empty = document.createElement('div');
+          empty.className = 'sidebar-wallet-empty';
+          empty.textContent = 'No coin activity yet. Your eligible rewards will appear here.';
+          body.append(empty);
+        } else {
+          for (const transaction of historyResult.data) {
+            const row = document.createElement('div');
+            row.className = 'sidebar-wallet-row';
+            const detail = document.createElement('div');
+            detail.className = 'sidebar-wallet-detail';
+            const reason = document.createElement('strong');
+            reason.textContent = transaction.reason;
+            const date = document.createElement('small');
+            date.textContent = new Date(transaction.created_at).toLocaleString();
+            detail.append(reason, date);
+            const delta = document.createElement('span');
+            delta.className = 'sidebar-wallet-delta ' + (transaction.coin_delta > 0 ? 'positive' : 'negative');
+            delta.textContent = (transaction.coin_delta > 0 ? '+' : '') + Number(transaction.coin_delta).toLocaleString() + ' 🪙';
+            row.append(detail, delta);
+            body.append(row);
+          }
+        }
+        const account = document.createElement('div');
+        account.className = 'sidebar-wallet-account';
+        account.textContent = 'Account: ' + (sessionData.session.user.email || 'Signed-in Bodo Calendar member');
+        body.append(account);
+      } catch (error) {
+        console.error('Bodo Calendar wallet could not load:', error);
+        body.textContent = 'Your coin wallet is temporarily unavailable. Please try again later.';
+      }
+    }
+    window.openBodoCoinWallet = openBodoCoinWallet;
 
     // Support & Feedback Modal Controls (Direct to bodocalendarofficial@gmail.com)
     let currentFeedbackCategory = "Chat";
