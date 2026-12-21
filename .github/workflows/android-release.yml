@@ -2,6 +2,15 @@ name: Bodo Calendar Android Release
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "gradle/**"
+      - "build.gradle.kts"
+      - "settings.gradle.kts"
+      - "gradle/libs.versions.toml"
+      - ".github/workflows/android-release.yml"
 
 permissions:
   contents: read
