@@ -1917,12 +1917,12 @@
     .bodo-auth-field input{width:100%;min-height:48px;padding:0 13px;border:1px solid rgba(148,163,184,.3);border-radius:11px;outline:none;background:rgba(2,6,23,.62);color:#fff;font-size:14px;transition:border-color .18s,box-shadow .18s}
     .bodo-auth-field input::placeholder{color:#718096}
     .bodo-auth-field input:focus{border-color:#818CF8;box-shadow:0 0 0 3px rgba(99,102,241,.18)}
-    .bodo-auth-submit,.bodo-google-button{width:100%;min-height:49px;display:flex;align-items:center;justify-content:center;gap:11px;border-radius:12px;font-size:13px;font-weight:900;cursor:pointer;transition:transform .16s,filter .16s}
+    .bodo-auth-submit{width:100%;min-height:49px;display:flex;align-items:center;justify-content:center;gap:11px;border-radius:12px;font-size:13px;font-weight:900;cursor:pointer;transition:transform .16s,filter .16s}
     .bodo-auth-submit{margin-top:3px;border:0;background:linear-gradient(110deg,#6366F1,#0EA5E9);color:#fff;box-shadow:0 8px 22px rgba(79,70,229,.25)}
-    .bodo-google-button{border:1px solid #DADCE0;background:#FFFFFF;color:#3C4043;box-shadow:0 2px 7px rgba(0,0,0,.16)}
-    .bodo-auth-submit:hover,.bodo-google-button:hover{filter:brightness(1.07);transform:translateY(-1px)}
-    .bodo-auth-submit:disabled,.bodo-google-button:disabled{opacity:.6;cursor:wait;transform:none}
-    .bodo-google-mark{width:25px;height:25px;display:block;flex:0 0 25px}
+
+    .bodo-auth-submit:hover{filter:brightness(1.07);transform:translateY(-1px)}
+    .bodo-auth-submit:disabled{opacity:.6;cursor:wait;transform:none}
+
     .bodo-auth-divider{display:flex;align-items:center;gap:12px;margin:17px 0;color:#8FA0BA;font-size:9px;font-weight:900;letter-spacing:1px}
     .bodo-auth-divider:before,.bodo-auth-divider:after{content:"";height:1px;flex:1;background:rgba(148,163,184,.2)}
     .bodo-auth-status{min-height:19px;margin-top:14px;color:#C7D2FE;font-size:11px;line-height:1.55;text-align:center;overflow-wrap:anywhere}
@@ -1953,17 +1953,17 @@
         <label class="bodo-auth-field" for="bodo-auth-email">Gmail / Email
           <input id="bodo-auth-email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
         </label>
-        <label class="bodo-auth-field" for="bodo-auth-password">Password
+        <label id="bodo-password-wrap" class="bodo-auth-field" for="bodo-auth-password">Password
           <input id="bodo-auth-password" type="password" autocomplete="current-password" required minlength="8" maxlength="128" placeholder="At least 8 characters">
         </label>
-        <button id="bodo-email-submit" class="bodo-auth-submit" type="submit">Sign in with Email</button>
+        <label id="bodo-confirm-password-wrap" class="bodo-auth-field" hidden for="bodo-auth-confirm-password">Confirm password
+          <input id="bodo-auth-confirm-password" type="password" autocomplete="new-password" minlength="8" maxlength="128" placeholder="Re-enter your password">
+        </label>
+        <button id="bodo-email-submit" class="bodo-auth-submit" type="submit">Sign in</button>
       </form>
-      <div class="bodo-auth-divider"><span>OR CONTINUE WITH</span></div>
-      <button id="bodo-login-gate-button" class="bodo-google-button" type="button" onclick="signInToBodoCalendar()">
-        <svg class="bodo-google-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.9 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12z"/></svg><span class="bodo-google-label">Continue with Google</span>
-      </button>
-      <div id="bodo-login-gate-status" class="bodo-auth-status" role="status" aria-live="polite">Checking secure sign-in…</div>
-      <p class="bodo-auth-footnote">Your account works with the email and password you create. Google sign-in is optional.</p>
+      <button id="bodo-forgot-password" type="button" onclick="startBodoPasswordReset()" style="display:block;margin:12px auto 0;border:0;background:transparent;color:#A5B4FC;font-size:12px;font-weight:800;cursor:pointer;">Forgot password?</button>
+      <div id="bodo-login-gate-status" class="bodo-auth-status" role="status" aria-live="polite">Sign in with your email and password, or create an account.</div>
+      <p class="bodo-auth-footnote">Create your account using your name, email and password.</p>
     </div>
   </section>
 
@@ -1974,7 +1974,7 @@
   <!-- SIDEBAR DRAWER (Matches User Screenshot Exactly) -->
   <aside class="sidebar-drawer" id="app-sidebar">
     <div class="sidebar-header">
-      <div class="sidebar-user-card" style="cursor:default;" title="Google sign-in required">
+      <div class="sidebar-user-card" style="cursor:default;" title="Email sign-in required">
         <div class="sidebar-avatar"><img src="bodo-calendar-logo.png" alt="Bodo Calendar"></div>
         <div class="sidebar-user-info">
           <div class="sidebar-user-name">Bodo Calendar</div>
@@ -2085,12 +2085,10 @@
           Developed by <strong style="color: var(--aronai-gold);">Swrang Swargiary</strong>
         </div>
       </div>
-    <section id="bodo-auth-panel" aria-label="Google account" style="flex:0 0 auto;margin:10px 14px 14px;padding:15px;border:1px solid rgba(129,140,248,.38);border-radius:17px;background:linear-gradient(145deg,#17243A,#0B1424);box-shadow:0 10px 28px rgba(0,0,0,.28);">
-      <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px;"><span aria-hidden="true" style="width:30px;height:30px;display:grid;place-items:center;border-radius:10px;background:rgba(99,102,241,.18);color:#C4B5FD;font-size:16px;">G</span><div style="font-size:12px;font-weight:900;letter-spacing:.8px;color:#C4B5FD;">GOOGLE ACCOUNT</div></div>
-      <div id="bodo-auth-status" aria-live="polite" style="font-size:12px;color:#E2E8F0;line-height:1.5;margin-bottom:11px;overflow-wrap:anywhere;">Google sign-in is required to access the calendar.</div>
-      <button id="bodo-google-signin" type="button" onclick="signInToBodoCalendar()" style="width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #DADCE0;border-radius:12px;background:#FFFFFF;color:#3C4043;font-size:13px;font-weight:850;cursor:pointer;"><svg class="bodo-google-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.6c3.9-3.6 6.1-8.9 6.1-15z"/><path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 2-6.9 2-5.3 0-9.8-3.6-11.4-8.4H5.8v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M12.6 27.6a12 12 0 0 1 0-7.2v-5.3H5.8a20 20 0 0 0 0 17.8z"/><path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20 20 0 0 0 5.8 15.1l6.8 5.3C14.2 15.6 18.7 12 24 12z"/></svg><span class="bodo-google-label">Continue with Google</span></button>
-      <button id="bodo-google-switch" type="button" onclick="switchBodoGoogleAccount()" hidden style="width:100%;min-height:46px;margin-top:8px;border:1px solid rgba(129,140,248,.55);border-radius:12px;background:rgba(99,102,241,.14);color:#E0E7FF;font-size:13px;font-weight:850;cursor:pointer;">Switch Google Account</button>
-      <button id="bodo-google-signout" type="button" onclick="signOutFromBodoCalendar()" hidden style="width:100%;min-height:48px;margin-top:9px;border:1px solid rgba(248,113,113,.38);border-radius:12px;background:linear-gradient(135deg,rgba(127,29,29,.34),rgba(69,10,10,.4));color:#FCA5A5;font-size:14px;font-weight:900;letter-spacing:.2px;cursor:pointer;">↪ &nbsp; LOGOUT</button>
+    <section id="bodo-auth-panel" aria-label="Account" style="flex:0 0 auto;margin:10px 14px 14px;padding:15px;border:1px solid rgba(129,140,248,.38);border-radius:17px;background:linear-gradient(145deg,#17243A,#0B1424);box-shadow:0 10px 28px rgba(0,0,0,.28);">
+      <div style="font-size:12px;font-weight:900;letter-spacing:.8px;color:#C4B5FD;margin-bottom:10px;">BODO CALENDAR ACCOUNT</div>
+      <div id="bodo-auth-status" aria-live="polite" style="font-size:12px;color:#E2E8F0;line-height:1.5;margin-bottom:11px;overflow-wrap:anywhere;">Sign in with your email address.</div>
+      <button id="bodo-google-signout" type="button" onclick="signOutFromBodoCalendar()" hidden style="width:100%;min-height:48px;margin-top:9px;border:1px solid rgba(248,113,113,.38);border-radius:12px;background:linear-gradient(135deg,rgba(127,29,29,.34),rgba(69,10,10,.4));color:#FCA5A5;font-size:14px;font-weight:900;letter-spacing:.2px;cursor:pointer;">↪ &nbsp; SIGN OUT</button>
     </section>
     </div>
 
@@ -2579,6 +2577,8 @@
     let bodoAuthInitPromise = null;
     let bodoAuthListenerRegistered = false;
 
+    let bodoAuthMode = "signin";
+
     function setBodoAuthMessage(message) {
       const status = document.getElementById("bodo-auth-status");
       if (status) status.textContent = message;
@@ -2587,7 +2587,6 @@
     function loadBodoSupabaseLibrary() {
       if (window.supabase?.createClient) return Promise.resolve(window.supabase);
       if (window.__bodoSupabaseLoadPromise) return window.__bodoSupabaseLoadPromise;
-
       window.__bodoSupabaseLoadPromise = new Promise((resolve, reject) => {
         const sources = [
           "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",
@@ -2596,13 +2595,11 @@
         let index = 0;
         const tryNext = () => {
           if (window.supabase?.createClient) return resolve(window.supabase);
-          if (index >= sources.length) return reject(new Error("Supabase JS library failed to load from both CDNs."));
+          if (index >= sources.length) return reject(new Error("Supabase JS library failed to load."));
           const script = document.createElement("script");
           script.src = sources[index++];
           script.async = true;
-          script.onload = () => window.supabase?.createClient
-            ? resolve(window.supabase)
-            : tryNext();
+          script.onload = () => window.supabase?.createClient ? resolve(window.supabase) : tryNext();
           script.onerror = tryNext;
           document.head.appendChild(script);
         };
@@ -2611,45 +2608,26 @@
       return window.__bodoSupabaseLoadPromise;
     }
 
-    function setBodoGoogleButtonLabel(button, label) {
-      if (!button) return;
-      const text = button.querySelector(".bodo-google-label");
-      if (text) text.textContent = label;
-      else button.textContent = label;
-    }
-
     function updateBodoAuthUI(user) {
       const status = document.getElementById("bodo-auth-status");
-      const signIn = document.getElementById("bodo-google-signin");
       const signOut = document.getElementById("bodo-google-signout");
-      const switchAccount = document.getElementById("bodo-google-switch");
       const sidebarEmail = document.getElementById("bodo-sidebar-user-email");
       const headerButton = document.getElementById("bodo-header-google-btn");
       const loginGate = document.getElementById("bodo-login-gate");
-      const gateStatus = document.getElementById("bodo-login-gate-status");
-      const gateButton = document.getElementById("bodo-login-gate-button");
-
       if (user) {
         if (loginGate) loginGate.style.display = "none";
         const displayName = user.user_metadata?.full_name || user.user_metadata?.name || "Calendar member";
         const email = user.email || "";
         if (status) status.textContent = "Signed in as " + displayName + (email ? " • " + email : "");
-        if (signIn) signIn.hidden = true;
         if (signOut) signOut.hidden = false;
-        if (switchAccount) switchAccount.hidden = false;
         if (sidebarEmail) sidebarEmail.textContent = email || displayName;
-        if (headerButton) { setBodoGoogleButtonLabel(headerButton, "Google Account"); headerButton.disabled = false; headerButton.title = email ? "Connected: " + email : "Google Account"; headerButton.onclick = openSidebar; }
-        if (gateButton) { gateButton.disabled = false; setBodoGoogleButtonLabel(gateButton, "Continue with Google"); }
+        if (headerButton) { headerButton.textContent = "Account"; headerButton.disabled = false; headerButton.title = email ? "Signed in: " + email : "Account"; headerButton.onclick = openSidebar; }
       } else {
         if (loginGate) loginGate.style.display = "flex";
-        if (gateStatus) gateStatus.textContent = "Choose Google sign-in or use your email and password.";
-        if (status) status.textContent = "Sign in with Google or your email and password to access the calendar.";
-        if (signIn) signIn.hidden = false;
+        if (status) status.textContent = "Sign in with your email and password.";
         if (signOut) signOut.hidden = true;
-        if (switchAccount) switchAccount.hidden = true;
         if (sidebarEmail) sidebarEmail.textContent = "Sign in required";
-        if (headerButton) { setBodoGoogleButtonLabel(headerButton, "Sign in"); headerButton.disabled = false; headerButton.title = "Sign in to Bodo Calendar"; headerButton.onclick = () => document.getElementById("bodo-login-gate")?.scrollIntoView(); }
-        if (gateButton) { gateButton.disabled = false; setBodoGoogleButtonLabel(gateButton, "Continue with Google"); }
+        if (headerButton) { headerButton.textContent = "Sign in"; headerButton.disabled = false; headerButton.title = "Sign in to Bodo Calendar"; headerButton.onclick = () => loginGate?.scrollIntoView(); }
       }
     }
 
@@ -2676,145 +2654,172 @@
     window.closeBodoAuthToast = closeBodoAuthToast;
 
     function setBodoAuthMode(mode) {
+      bodoAuthMode = mode;
       const signup = mode === "signup";
+      const forgot = mode === "forgot";
+      const recovery = mode === "recovery";
       const nameWrap = document.getElementById("bodo-name-wrap");
-      const nameInput = document.getElementById("bodo-auth-name");
-      const password = document.getElementById("bodo-auth-password");
+      const passwordWrap = document.getElementById("bodo-password-wrap");
+      const confirmWrap = document.getElementById("bodo-confirm-password-wrap");
+      const emailInput = document.getElementById("bodo-auth-email");
+      const passwordInput = document.getElementById("bodo-auth-password");
+      const confirmInput = document.getElementById("bodo-auth-confirm-password");
       const submit = document.getElementById("bodo-email-submit");
+      const forgotLink = document.getElementById("bodo-forgot-password");
       const signInTab = document.getElementById("bodo-tab-signin");
       const signUpTab = document.getElementById("bodo-tab-signup");
       if (nameWrap) nameWrap.hidden = !signup;
-      if (nameInput) { nameInput.required = signup; nameInput.autocomplete = signup ? "name" : "off"; }
-      if (password) password.autocomplete = signup ? "new-password" : "current-password";
-      if (submit) submit.textContent = signup ? "Create account" : "Sign in with Email";
-      if (signInTab) { signInTab.classList.toggle("active", !signup); signInTab.setAttribute("aria-selected", String(!signup)); }
-      if (signUpTab) { signUpTab.classList.toggle("active", signup); signUpTab.setAttribute("aria-selected", String(signup)); }
+      if (passwordWrap) passwordWrap.hidden = forgot;
+      if (confirmWrap) confirmWrap.hidden = !(signup || recovery);
+      if (emailInput) { emailInput.disabled = recovery; emailInput.parentElement.hidden = recovery; }
+      if (passwordInput) {
+        passwordInput.autocomplete = signup || recovery ? "new-password" : "current-password";
+        passwordInput.placeholder = recovery ? "Enter your new password" : "At least 8 characters";
+      }
+      if (confirmInput) confirmInput.required = signup || recovery;
+      if (forgotLink) forgotLink.hidden = signup || forgot || recovery;
+      if (submit) submit.textContent = signup ? "Create account" : forgot ? "Send reset link" : recovery ? "Update password" : "Sign in";
+      if (signInTab) { signInTab.hidden = forgot || recovery; signInTab.classList.toggle("active", !signup); signInTab.setAttribute("aria-selected", String(!signup)); }
+      if (signUpTab) { signUpTab.hidden = forgot || recovery; signUpTab.classList.toggle("active", signup); signUpTab.setAttribute("aria-selected", String(signup)); }
       const status = document.getElementById("bodo-login-gate-status");
-      if (status) status.textContent = signup ? "Create your account with your name, email and password." : "Sign in with your registered email and password, or choose Google.";
+      if (status) status.textContent = signup
+        ? "Create your account with your name, email and password."
+        : forgot ? "Enter your registered email. We will send a secure password reset link if an account exists."
+        : recovery ? "Choose a new password for your Bodo Calendar account."
+        : "Sign in with your registered email and password.";
     }
+
+    function startBodoPasswordReset() {
+      setBodoAuthMode("forgot");
+      document.getElementById("bodo-auth-email")?.focus();
+    }
+    window.startBodoPasswordReset = startBodoPasswordReset;
 
     async function handleBodoEmailAuth(event) {
       event.preventDefault();
-      const form = document.getElementById("bodo-email-auth-form");
       const name = document.getElementById("bodo-auth-name")?.value.trim() || "";
       const email = document.getElementById("bodo-auth-email")?.value.trim().toLowerCase() || "";
       const password = document.getElementById("bodo-auth-password")?.value || "";
-      const signup = !document.getElementById("bodo-name-wrap")?.hidden;
+      const confirmPassword = document.getElementById("bodo-auth-confirm-password")?.value || "";
+      const signup = bodoAuthMode === "signup";
+      const forgot = bodoAuthMode === "forgot";
+      const recovery = bodoAuthMode === "recovery";
       const submit = document.getElementById("bodo-email-submit");
       const status = document.getElementById("bodo-login-gate-status");
-      const googleButton = document.getElementById("bodo-login-gate-button");
 
-      if (!email || !password || (signup && !name)) {
-        const msg = "Please complete all required fields.";
+      if (!recovery && !email) {
+        const msg = "Please enter your email address.";
         if (status) status.textContent = msg;
         showBodoAuthToast(msg, "error");
         return;
       }
-      if (password.length < 8) {
-        const msg = "Password must be at least 8 characters long.";
+      if ((signup && !name) || ((signup || recovery || (!forgot)) && password.length < 8)) {
+        const msg = signup && !name ? "Please enter your name." : "Password must be at least 8 characters long.";
         if (status) status.textContent = msg;
         showBodoAuthToast(msg, "error");
         return;
       }
-      if (submit) { submit.disabled = true; submit.textContent = signup ? "Creating account…" : "Signing in…"; }
-      if (googleButton) googleButton.disabled = true;
-      if (status) status.textContent = signup ? "Creating your Bodo Calendar account securely…" : "Checking your email and password…";
+      if ((signup || recovery) && password !== confirmPassword) {
+        const msg = "Password and confirm password do not match.";
+        if (status) status.textContent = msg;
+        showBodoAuthToast(msg, "error");
+        return;
+      }
 
+      if (submit) { submit.disabled = true; submit.textContent = forgot ? "Sending link…" : recovery ? "Updating…" : signup ? "Creating account…" : "Signing in…"; }
       try {
-        const client = await initializeBodoGoogleAuth();
+        const client = await initializeBodoAuth();
         if (!client) throw new Error("Authentication service is unavailable. Please retry.");
-        if (signup) {
+
+        if (forgot) {
+          const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: BODO_AUTH_REDIRECT_URL });
+          if (error) throw error;
+          const msg = "If an account exists for this email, a password reset link has been sent. Please check your inbox and spam folder.";
+          if (status) status.textContent = msg;
+          showBodoAuthToast("Check your email for the password reset link.");
+        } else if (recovery) {
+          const { error } = await client.auth.updateUser({ password });
+          if (error) throw error;
+          showBodoAuthToast("Password Updated Successfully");
+          setBodoAuthMode("signin");
+          const pass = document.getElementById("bodo-auth-password");
+          const confirm = document.getElementById("bodo-auth-confirm-password");
+          if (pass) pass.value = "";
+          if (confirm) confirm.value = "";
+          if (status) status.textContent = "Your password has been updated. Please sign in.";
+        } else if (signup) {
           const { data, error } = await client.auth.signUp({
             email,
             password,
-            options: {
-              data: { full_name: name, name },
-              emailRedirectTo: BODO_AUTH_REDIRECT_URL
-            }
+            options: { data: { full_name: name, name }, emailRedirectTo: BODO_AUTH_REDIRECT_URL }
           });
           if (error) throw error;
           if (data.session?.user) {
-            if (status) status.textContent = "Account created successfully.";
             showBodoAuthToast("Account Created Successfully");
             updateBodoAuthUI(data.session.user);
             startCalendarForAuthenticatedUser();
           } else {
-            const verifyMessage = "Account created successfully. Please verify your email using the confirmation link sent to your inbox, then sign in with the same email and password.";
-            if (status) status.textContent = verifyMessage;
-            showBodoAuthToast("Account Created Successfully — Verify your email", "success");
+            const msg = "Account created successfully. Please check your email for the confirmation link, then sign in.";
+            if (status) status.textContent = msg;
+            showBodoAuthToast("Account Created Successfully — Check Your Email");
           }
         } else {
           const { data, error } = await client.auth.signInWithPassword({ email, password });
           if (error) throw error;
-          if (data.session?.user) {
-            if (status) status.textContent = "Login successful.";
-            showBodoAuthToast("Login Successful");
-            updateBodoAuthUI(data.session.user);
-            startCalendarForAuthenticatedUser();
-          } else {
-            throw new Error("Login could not be completed. Please try again.");
-          }
+          if (!data.session?.user) throw new Error("Login could not be completed. Please try again.");
+          showBodoAuthToast("Login Successful");
+          updateBodoAuthUI(data.session.user);
+          startCalendarForAuthenticatedUser();
         }
       } catch (error) {
         console.error("Bodo Calendar email authentication failed:", error);
-        const message = error.message || "Please try again.";
+        const message = error?.message || "Please try again.";
         let userMessage = message;
         if (/invalid login credentials|invalid password|email or password/i.test(message)) userMessage = "Incorrect email or password. Please check your details and try again.";
-        else if (/already registered|user already exists/i.test(message)) userMessage = "This email already has an account. Choose Sign in and use your existing password.";
+        else if (/already registered|user already exists/i.test(message)) userMessage = "This email may already have an account. Try signing in.";
         else if (/email not confirmed/i.test(message)) userMessage = "Please verify your email using the confirmation link before signing in.";
         else if (/password should be at least|weak password/i.test(message)) userMessage = "Please choose a stronger password (at least 8 characters).";
-        if (status) status.textContent = "";
+        if (status) status.textContent = userMessage;
         showBodoAuthToast(userMessage, "error");
       } finally {
-        if (submit) { submit.disabled = false; submit.textContent = signup ? "Create account" : "Sign in with Email"; }
-        if (googleButton) googleButton.disabled = false;
+        if (submit) submit.disabled = false;
       }
     }
 
-    async function initializeBodoGoogleAuth() {
+    async function initializeBodoAuth() {
       if (bodoAuthClient) return bodoAuthClient;
       if (bodoAuthInitPromise) return bodoAuthInitPromise;
-
       bodoAuthInitPromise = (async () => {
         try {
           const gateStatus = document.getElementById("bodo-login-gate-status");
           if (gateStatus) gateStatus.textContent = "Connecting securely to Bodo Calendar authentication…";
-          setBodoAuthMessage("Connecting securely to Bodo Calendar authentication…");
-
           const supabaseLibrary = await loadBodoSupabaseLibrary();
-          const client = supabaseLibrary.createClient(
-            BODO_AUTH_SUPABASE_URL,
-            BODO_AUTH_SUPABASE_KEY,
-            {
-              auth: {
-                persistSession: true,
-                autoRefreshToken: true,
-                detectSessionInUrl: true,
-                flowType: "pkce"
-              }
-            }
-          );
-
+          const client = supabaseLibrary.createClient(BODO_AUTH_SUPABASE_URL, BODO_AUTH_SUPABASE_KEY, {
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: "pkce" }
+          });
           const { data, error } = await client.auth.getSession();
           if (error) throw error;
-
           bodoAuthClient = client;
           updateBodoAuthUI(data.session?.user || null);
-
           if (!bodoAuthListenerRegistered) {
             bodoAuthListenerRegistered = true;
-            client.auth.onAuthStateChange((_event, session) => {
+            client.auth.onAuthStateChange((event, session) => {
+              if (event === "PASSWORD_RECOVERY") {
+                const gate = document.getElementById("bodo-login-gate");
+                if (gate) gate.style.display = "flex";
+                setBodoAuthMode("recovery");
+                return;
+              }
               updateBodoAuthUI(session?.user || null);
               if (session?.user) startCalendarForAuthenticatedUser();
             });
           }
-
           if (data.session?.user) startCalendarForAuthenticatedUser();
-          else if (gateStatus) gateStatus.textContent = "Choose Google sign-in or use your email and password.";
+          else if (gateStatus) gateStatus.textContent = "Sign in with your email and password, or create an account.";
           return client;
         } catch (error) {
-          console.error("Bodo Calendar Google Auth initialization failed:", error);
-          const message = "Google sign-in could not connect. Check your internet connection and try again.";
+          console.error("Bodo Calendar Auth initialization failed:", error);
+          const message = "Bodo Calendar sign-in could not connect. Check your internet connection and retry.";
           setBodoAuthMessage(message);
           const gateStatus = document.getElementById("bodo-login-gate-status");
           if (gateStatus) gateStatus.textContent = message;
@@ -2822,45 +2827,11 @@
           return null;
         }
       })();
-
       return bodoAuthInitPromise;
     }
 
-    async function signInToBodoCalendar() {
-      const headerButton = document.getElementById("bodo-header-google-btn");
-      const sidebarButton = document.getElementById("bodo-google-signin");
-      const gateButton = document.getElementById("bodo-login-gate-button");
-      const gateStatus = document.getElementById("bodo-login-gate-status");
-      if (gateButton) { gateButton.disabled = true; setBodoGoogleButtonLabel(gateButton, "Connecting to Google…"); }
-      if (gateStatus) gateStatus.textContent = "Opening secure Google sign-in…";
-      if (headerButton) { headerButton.disabled = true; setBodoGoogleButtonLabel(headerButton, "Connecting…"); }
-      if (sidebarButton) { sidebarButton.disabled = true; setBodoGoogleButtonLabel(sidebarButton, "Connecting…"); }
-      try {
-        const client = await initializeBodoGoogleAuth();
-        if (!client) throw new Error("Authentication client is unavailable.");
-        const { error } = await client.auth.signInWithOAuth({
-          provider: "google",
-          options: { redirectTo: BODO_AUTH_REDIRECT_URL, queryParams: { access_type: "offline", prompt: "select_account", include_granted_scopes: "true" } }
-        });
-        if (error) throw error;
-      } catch (error) {
-        console.error("Bodo Calendar Google sign-in failed:", error);
-        setBodoAuthMessage("Google sign-in failed: " + (error.message || "Please try again."));
-        if (gateStatus) gateStatus.textContent = "Sign-in did not start. Check your connection and try again.";
-        window.alert("Google sign-in could not start. Check internet and Supabase redirect allow-list.");
-        if (gateButton) { gateButton.disabled = false; setBodoGoogleButtonLabel(gateButton, "Continue with Google"); }
-        if (headerButton) { headerButton.disabled = false; setBodoGoogleButtonLabel(headerButton, "Continue with Google"); }
-        if (sidebarButton) { sidebarButton.disabled = false; setBodoGoogleButtonLabel(sidebarButton, "Continue with Google"); }
-      }
-    }
-
-    async function switchBodoGoogleAccount() {
-      // Google account chooser displays accounts available in this browser/device.
-      await signInToBodoCalendar();
-    }
-
     async function signOutFromBodoCalendar() {
-      const client = await initializeBodoGoogleAuth();
+      const client = await initializeBodoAuth();
       if (!client) return;
       const button = document.getElementById("bodo-google-signout");
       if (button) { button.disabled = true; button.textContent = "Signing out…"; }
@@ -2869,17 +2840,13 @@
         if (error) throw error;
         updateBodoAuthUI(null);
       } catch (error) {
-        console.error("Bodo Calendar Google sign-out failed:", error);
-        window.alert("Could not sign out: " + (error.message || "Please try again."));
+        console.error("Bodo Calendar sign-out failed:", error);
+        window.alert("Could not sign out. Please try again.");
       } finally {
-        if (button) { button.disabled = false; button.textContent = "Sign out"; }
+        if (button) { button.disabled = false; button.textContent = "↪   SIGN OUT"; }
       }
     }
-
-    // Explicit globals are required because the page buttons use inline onclick handlers.
-    window.signInToBodoCalendar = signInToBodoCalendar;
     window.signOutFromBodoCalendar = signOutFromBodoCalendar;
-    window.switchBodoGoogleAccount = switchBodoGoogleAccount;
 
     // Traditional Sankranti transition days for 2026 (Solar Calendar)
     // Verified 2026 Bodo solar transitions. Aghon 1 = 17 Nov 2026; Push 1 = 17 Dec 2026.
@@ -3113,7 +3080,7 @@
       body.scrollTop = 0;
 
       try {
-        const client = await initializeBodoGoogleAuth();
+        const client = await initializeBodoAuth();
         if (!client) throw new Error('Your Bodo Calendar account session is not available. Please sign in through the normal Bodo Calendar login.');
         const { data: sessionData, error: sessionError } = await client.auth.getSession();
         if (sessionError) throw sessionError;
@@ -4094,7 +4061,7 @@
     function initializeCalendarApp() {
       const gate = document.getElementById("bodo-login-gate");
       if (gate) gate.style.display = "flex";
-      initializeBodoGoogleAuth();
+      initializeBodoAuth();
     }
 
     // Daily Bodo cultural fact. The same local-calendar day shows the same fact to every visitor.
